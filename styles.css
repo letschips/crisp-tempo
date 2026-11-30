@@ -911,6 +911,48 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   font-weight: 500;
 }
 
+.tempo-repeat-label {
+  align-self: start;
+  padding-block-start: 5px;
+}
+
+.tempo-repeat-controls {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tempo-repeat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tempo-repeat-create {
+  margin-top: 12px;
+}
+
+.tempo-task-repeat {
+  color: var(--text-muted);
+  flex: none;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tempo-repeat-first-date {
+  display: grid;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.tempo-repeat-first-date input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
 /* Themes style every <button>; like .tempo-property-select, the link look needs !important to win. */
 .tempo-inspector-card .tempo-property-source {
   all: unset;

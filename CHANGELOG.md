@@ -2,6 +2,11 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.24.4] - 2026-12-01
+
+### Fixed
+- 保存超过 20 秒还没写进数据文件时（例如手机上 iCloud 还在下载这个库），提示修改仍在当前会话中、先别退出 Obsidian，写进去后提示自动消失。
+
 ## [0.24.3] - 2026-12-01
 
 ### Fixed

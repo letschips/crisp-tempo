@@ -2,6 +2,11 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.24.1] - 2026-12-01
+
+### Fixed
+- 一次改动多个任务时，如果其中有已推进排期的重复任务被直接重开，只保留那一项不变，其余改动照常生效。
+
 ## [0.24.0] - 2026-12-01
 
 ### Fixed

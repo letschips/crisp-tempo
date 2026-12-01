@@ -2,6 +2,11 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.24.0] - 2026-12-01
+
+### Fixed
+- 提醒事项同步、其他设备改动或重复任务撤销失败后，撤销记录不再被清空。撤销时，之后被同步或其他设备改过的内容会保留。
+
 ## [0.23.0] - 2026-12-01
 
 ### Changed

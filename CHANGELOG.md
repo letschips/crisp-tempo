@@ -2,6 +2,11 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.23.0] - 2026-12-01
+
+### Changed
+- 取消重复任务的某一期只跳过这一期，照常排出下一期。要结束重复，在「重复」里关掉。
+
 ## [0.22.0] - 2026-12-01
 
 ### Added

@@ -2,6 +2,11 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.24.2] - 2026-12-01
+
+### Fixed
+- 一次改动里完成或取消了多个重复任务时，撤销一次就能全部收回，同时撤销其他改动。
+
 ## [0.24.1] - 2026-12-01
 
 ### Fixed

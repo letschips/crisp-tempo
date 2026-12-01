@@ -2,6 +2,11 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.24.3] - 2026-12-01
+
+### Fixed
+- 完成或取消重复任务的同时改了标题等内容，撤销时这些内容也一起还原。之后被同步改过的内容会保留。
+
 ## [0.24.2] - 2026-12-01
 
 ### Fixed

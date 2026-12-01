@@ -2,6 +2,11 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.22.0] - 2026-12-01
+
+### Added
+- 重复任务的下一期带上本期的子任务，全部恢复未完成。已取消的子任务不带。
+
 ## [0.21.0] - 2026-11-30
 
 ### Added

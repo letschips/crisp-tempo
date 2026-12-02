@@ -1913,7 +1913,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-settings-label-group {
   display: flex;
   flex-direction: column;
-  flex: 1 1 200px;
+  flex: 1 1 120px;
   min-width: 0;
   gap: 2px;
 }
@@ -2661,12 +2661,15 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   margin-bottom: 6px;
 }
 
+/* No inner scroll box: the settings window already scrolls, and a nested one trapped the
+   trackpad and cut the last row in half. Checkboxes take the toggles' accent, not the
+   theme's separate checkbox colour. */
 .tempo-apple-options {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-height: 180px;
-  overflow-y: auto;
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
 }
 
 .tempo-apple-option {
@@ -3217,4 +3220,11 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 
 .tempo-inspector-card:hover::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--text-normal) 18%, transparent);
+}
+
+/* With the sidebar on screen, "← Today" only repeats it; keep it for narrow panes and mobile. */
+@container tempo-pane (min-width: 901px) {
+  body:not(.is-mobile):not(.is-phone) .tempo-root .tempo-project-back-btn {
+    display: none !important;
+  }
 }

@@ -24,6 +24,8 @@
   --tempo-ui-soft: var(--background-secondary);
   --tempo-ui-border: var(--background-modifier-border);
   --tempo-ui-accent: var(--interactive-accent, #5363cb);
+  /* Was used in eight rules but never defined, so those hovers and tracks drew nothing. */
+  --tempo-ui-hover: color-mix(in srgb, var(--text-normal) 6%, transparent);
   --tempo-glass-rim: rgba(255, 255, 255, 0.65);
   --tempo-card-bg: var(--background-secondary);
   --tempo-card-border: var(--background-modifier-border);
@@ -829,21 +831,29 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   gap: 16px;
 }
 
-.tempo-inspector-title-input {
+/* The task's name leads the panel: no field box until hover or focus. `input.` outranks
+   Obsidian's `input[type="text"]`, which had kept every rule here from applying. */
+.tempo-root input.tempo-inspector-title-input {
   all: unset;
   box-sizing: border-box;
-  width: 100%;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   color: var(--text-normal);
-  background: color-mix(in srgb, var(--text-normal) 5%, transparent);
-  border: 1px solid var(--tempo-ui-border);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 5px 8px;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
   transition: all 0.15s ease;
 }
 
-.tempo-inspector-title-input:focus {
+.tempo-root input.tempo-inspector-title-input:hover {
+  background: color-mix(in srgb, var(--text-normal) 5%, transparent);
+}
+
+.tempo-root input.tempo-inspector-title-input:focus {
   border-color: var(--tempo-ui-accent);
   background: color-mix(in srgb, var(--background-primary) 60%, transparent);
   outline: 2px solid var(--tempo-ui-accent);
@@ -930,9 +940,19 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 
 /* Crisp Focus time on the task: total, start buttons or the running state, session counts. */
 .tempo-focus-section {
+  margin-top: -4px;
+  align-items: start;
+}
+
+.tempo-focus-section > .tempo-property-label {
+  padding-top: 6px;
+}
+
+.tempo-focus-body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .tempo-focus-total {
@@ -1558,10 +1578,10 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   all: unset !important;
   box-sizing: border-box !important;
   cursor: pointer !important;
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  min-height: 18px !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
   padding: 0 !important;
   margin: 0 !important;
   border: none !important;
@@ -1673,15 +1693,6 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-normal);
-}
-
-.tempo-window-badge {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--tempo-ui-hover);
-  color: var(--text-muted);
-  font-family: var(--font-monospace);
 }
 
 .tempo-window-close-btn {
@@ -2984,7 +2995,17 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   }
 }
 
-/* Nav pills sit on one segmented track; the active pill is raised, not painted. */
+/* Nav pills sit on one segmented track; the active pill is raised, not painted.
+   Two-way choices in dialogs (inbox/today, current/upcoming) use the same track. */
+.tempo-root .tempo-choice-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--tempo-track-bg);
+}
+
 .tempo-root .tempo-nav-pills {
   align-self: flex-start;
   max-width: 100%;
@@ -2994,7 +3015,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   background: var(--tempo-track-bg);
 }
 
-.tempo-root .tempo-nav-pills .tempo-pill-btn {
+.tempo-root :is(.tempo-nav-pills, .tempo-choice-track) .tempo-pill-btn {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -3006,12 +3027,12 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   transition: background-color var(--tempo-dur-hover) var(--tempo-ease-out), color var(--tempo-dur-hover) var(--tempo-ease-out), transform var(--tempo-dur-hover) var(--tempo-ease-out), box-shadow var(--tempo-dur-hover) var(--tempo-ease-out);
 }
 
-.tempo-root .tempo-nav-pills .tempo-pill-btn:hover {
+.tempo-root :is(.tempo-nav-pills, .tempo-choice-track) .tempo-pill-btn:hover {
   background: color-mix(in srgb, var(--text-normal) 5%, transparent) !important;
   transform: none;
 }
 
-.tempo-root .tempo-nav-pills .tempo-pill-btn.is-active {
+.tempo-root :is(.tempo-nav-pills, .tempo-choice-track) .tempo-pill-btn.is-active {
   background: var(--tempo-control-bg) !important;
   color: var(--text-normal) !important;
   box-shadow: var(--tempo-shadow-button) !important;

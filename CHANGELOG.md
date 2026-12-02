@@ -2,6 +2,10 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.26.1] - 2026-12-02
+
+- 优化：英文界面下，授权服务器返回的提示（如设备数已达上限）也显示英文。
+
 ## [0.26.0] - 2026-12-02
 
 ### Changed

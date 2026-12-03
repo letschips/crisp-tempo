@@ -2,6 +2,10 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.26.3] - 2026-12-03
+
+- 优化：授权校验的内部改进。
+
 ## [0.26.2] - 2026-12-03
 
 - 优化使用体验，修复 bug。

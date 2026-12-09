@@ -3249,3 +3249,88 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
     display: none !important;
   }
 }
+
+/* Project wrap-up (0.27.0): banner on the project page, sidebar markers, ended group. */
+.tempo-project-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: 12.5px;
+  background-color: color-mix(in srgb, var(--color-green, #10b981) 7%, transparent);
+}
+.tempo-project-banner.is-overdue {
+  background-color: color-mix(in srgb, var(--color-red, #ef4444) 7%, transparent);
+}
+.tempo-project-banner-text {
+  font-weight: 500;
+  color: var(--text-normal);
+}
+.tempo-project-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tempo-project-banner-actions .tempo-btn-primary,
+.tempo-project-banner-actions .tempo-action-btn {
+  font-size: 12px;
+}
+.tempo-project-banner-actions .tempo-action-btn.is-quiet {
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: none;
+}
+.tempo-project-banner-extend .tempo-datepicker-trigger {
+  font-size: 12px;
+}
+
+.tempo-project-status-chip {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background-color: color-mix(in srgb, var(--text-normal) 6%, transparent);
+}
+.tempo-project-target {
+  color: var(--text-faint);
+}
+
+.tempo-project-attention {
+  flex-shrink: 0;
+  font-size: 10px;
+  line-height: 1;
+}
+.tempo-project-attention.is-allDone {
+  color: var(--color-green, #10b981);
+}
+.tempo-project-attention.is-overdue {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-red, #ef4444);
+}
+.tempo-project-nav-item[data-project-status="paused"] .tempo-nav-title,
+.tempo-project-nav-item[data-project-status="completed"] .tempo-nav-title,
+.tempo-project-nav-item[data-project-status="canceled"] .tempo-nav-title {
+  color: var(--text-faint);
+}
+.tempo-ended-projects-toggle .tempo-nav-title {
+  color: var(--text-faint);
+}
+.tempo-ended-chevron {
+  display: inline-flex;
+  justify-content: center;
+  transition: transform 0.15s ease;
+  color: var(--text-faint);
+}
+.tempo-ended-projects-toggle.is-open .tempo-ended-chevron {
+  transform: rotate(90deg);
+}
+.tempo-project-status-track {
+  flex-wrap: wrap;
+}

@@ -688,6 +688,19 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   text-overflow: ellipsis;
 }
 
+.tempo-task-row .tempo-linear-link {
+  flex-shrink: 0 !important;
+  text-decoration: none;
+}
+
+.tempo-task-row .tempo-linear-link:hover {
+  color: var(--text-accent);
+}
+
+.tempo-linear-draft {
+  align-self: flex-start;
+}
+
 .tempo-project-dot {
   width: 6px;
   height: 6px;

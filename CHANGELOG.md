@@ -2,6 +2,10 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.29.1] - 2026-12-10
+
+- 修复侧栏「项目」「周期」标题与右侧 + 按钮上下没对齐、标题比「待办任务」多缩进一截的问题。
+
 ## [0.29.0] - 2026-12-10
 
 - 新增：新建任务时可以粘贴 Linear issue 链接，任务会带上这个 issue，任务行上显示 issue 编号，点击在浏览器打开。

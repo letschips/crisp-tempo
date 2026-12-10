@@ -1580,11 +1580,14 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 0 4px 4px 6px !important;
+  padding: 4px 4px 4px 0 !important;
 }
 
+/* Even vertical padding so the title's text sits on the row's centre line with the + button. */
 .tempo-sidebar-group-header .tempo-sidebar-group-title {
   margin: 0 !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
 }
 
 .tempo-sidebar-add-btn {

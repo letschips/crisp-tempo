@@ -4468,3 +4468,254 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 }
 
 .tempo-calendar-events { margin-bottom: 14px; }
+
+.tempo-calendar-agenda-heading,
+.tempo-schedule-modes,
+.tempo-schedule-draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tempo-calendar-agenda-heading {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tempo-calendar-agenda-heading .tempo-calendar-agenda-title { margin: 0; }
+.tempo-schedule-modes { gap: 3px; padding: 2px; border-radius: 7px; background: var(--tempo-control-bg); }
+.tempo-root .tempo-schedule-modes button[aria-pressed="true"] {
+  background: var(--tempo-ui-surface);
+  color: var(--text-normal);
+}
+
+.tempo-schedule-controls {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  border-radius: 8px;
+}
+
+.tempo-schedule-controls label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.tempo-schedule-controls select { flex: 1; min-width: 0; max-width: 100%; }
+.tempo-schedule-controls input { width: 70px; }
+.tempo-schedule-preview { font-size: 12px; font-variant-numeric: tabular-nums; }
+.tempo-schedule-conflicts { flex-basis: 100%; margin: 0; padding-inline-start: 20px; color: var(--text-error); font-size: 12px; }
+.tempo-schedule-all-day { display: flex; gap: 10px; padding: 10px 0; font-size: 12px; }
+.tempo-schedule-all-day > span { color: var(--text-muted); flex: none; }
+.tempo-schedule-all-day ul { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
+
+.tempo-schedule-timeline {
+  max-height: min(49vh, 410px);
+  margin-top: 8px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.tempo-schedule-slot {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  min-height: 32px;
+  border-top: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+}
+
+.tempo-schedule-slot time {
+  padding: 6px 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tempo-schedule-lane { display: grid; align-content: start; gap: 3px; padding: 2px 4px; }
+.tempo-schedule-lane.is-busy { background: var(--tempo-control-bg); }
+.tempo-schedule-lane.is-selected { background: color-mix(in srgb, var(--tempo-ui-accent) 16%, transparent); }
+.tempo-root .tempo-schedule-slot-button { justify-content: flex-start; min-height: 27px; }
+
+.tempo-root .tempo-schedule-event {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  height: auto;
+  padding: 5px 7px;
+  border: 0;
+  border-inline-start: 2px solid var(--tempo-ui-accent);
+  border-radius: 4px;
+  background: var(--tempo-ui-hover);
+  color: var(--text-normal);
+  box-shadow: none;
+  font-size: 12px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.tempo-schedule-event small { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+.tempo-root .tempo-schedule-event.is-free { border-inline-start-color: var(--tempo-ui-border); }
+
+.tempo-material-stack {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tempo-material-controls,
+.tempo-label-filter,
+.tempo-attachment-row,
+.tempo-row-labels,
+.tempo-label-pair {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tempo-material-controls,
+.tempo-label-filter { flex-wrap: wrap; }
+.tempo-material-controls:empty { display: none; }
+.tempo-material-controls .tempo-property-input { flex: 1 1 90px; min-width: 0; width: auto; }
+.tempo-label-filter { gap: 8px; padding: 0 2px; }
+.tempo-row-labels { max-width: 36%; flex-shrink: 1; }
+.tempo-row-paperclip { display: inline-flex; flex-shrink: 0; color: var(--text-muted); }
+.tempo-row-extra-labels { flex-shrink: 0; color: var(--text-muted); font-size: 10px; }
+
+.tempo-root button.tempo-label-chip {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: none;
+  background: var(--tempo-ui-hover);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tempo-root button.tempo-label-chip:hover,
+.tempo-root button.tempo-label-suggestion { color: var(--tempo-ui-accent); }
+.tempo-label-pair { gap: 1px; }
+.tempo-label-pair > :last-child { flex-shrink: 0; }
+.tempo-attachment-picker {
+  display: grid;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid var(--tempo-ui-border);
+  border-radius: 6px;
+}
+.tempo-root button.tempo-attachment-name {
+  display: block;
+  min-width: 0;
+  height: auto;
+  padding: 3px 5px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-normal);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tempo-root button.tempo-attachment-name:hover { background: var(--tempo-ui-hover); }
+.tempo-attachment-row > :first-child { flex: 1; }
+.tempo-attachment-row > :not(:first-child) { flex-shrink: 0; }
+
+.tempo-root button.tempo-attachment-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tempo-attachment-file img {
+  flex: none;
+  width: 40px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--tempo-ui-hover);
+}
+.tempo-attachment-file > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tempo-attachment-extension {
+  flex: none;
+  max-width: 52px;
+  overflow: hidden;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--tempo-ui-hover);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.tempo-root button.tempo-attachment-drop {
+  height: auto;
+  padding: 8px;
+  border: 1px dashed var(--tempo-ui-border);
+  border-radius: 5px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: normal;
+}
+.tempo-root button.tempo-attachment-drop:focus-visible,
+.tempo-root button.tempo-attachment-drop.is-dragging {
+  border-color: var(--tempo-ui-accent);
+  background: var(--tempo-ui-hover);
+  color: var(--text-normal);
+}
+.tempo-attachment-dialog {
+  box-sizing: border-box;
+  width: min(860px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 12px;
+  border: 1px solid var(--tempo-ui-border);
+  border-radius: 12px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+.tempo-attachment-dialog::backdrop { background: rgb(0 0 0 / 58%); }
+.tempo-attachment-dialog[open] { display: grid; gap: 10px; }
+.tempo-attachment-toolbar,
+.tempo-attachment-pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.tempo-attachment-toolbar > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tempo-attachment-dialog > img {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 160px);
+  object-fit: contain;
+}
+.tempo-attachment-pagination {
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

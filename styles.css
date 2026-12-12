@@ -1740,6 +1740,119 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   min-height: 0;
 }
 
+.tempo-root .tempo-smart-heading {
+  margin-top: 14px;
+}
+
+.tempo-root button.tempo-smart-item {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  box-shadow: none;
+}
+
+.tempo-root .tempo-mobile-nav-modal .tempo-smart-heading {
+  margin: 0;
+  padding: 0;
+}
+
+.tempo-root .tempo-mobile-nav-modal .tempo-smart-add {
+  width: 36px;
+  height: 36px;
+}
+
+.tempo-root .tempo-smart-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.tempo-smart-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.tempo-smart-fields label:first-child,
+.tempo-smart-fields label:last-of-type,
+.tempo-smart-fields output {
+  grid-column: 1 / -1;
+}
+
+.tempo-root .tempo-smart-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding-inline: 9px;
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 7px;
+  background-color: var(--background-primary);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.tempo-root .tempo-smart-form .tempo-window-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.tempo-smart-delete {
+  margin-right: auto;
+}
+
+.tempo-root .tempo-batch {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--tempo-ui-border);
+  font-size: var(--font-ui-small);
+  overflow: auto;
+  max-height: 50%;
+  flex-shrink: 0;
+}
+.tempo-root .tempo-batch > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tempo-root .tempo-batch strong { margin-inline-end: auto; }
+.tempo-root .tempo-batch [role="status"] { color: var(--text-warning); }
+.tempo-root .tempo-batch input { min-width: 0; max-width: 100%; }
+.tempo-root .tempo-batch div > input { flex: 1 1 90px; }
+.tempo-root .tempo-batch button {
+  font-size: inherit;
+  padding-inline: 8px;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: var(--tempo-shadow-button);
+}
+.tempo-root .tempo-batch button:not(.mod-cta):not([aria-pressed="true"]) {
+  color: var(--text-normal);
+  background: var(--tempo-control-bg);
+}
+.tempo-root .tempo-batch button.mod-cta,
+.tempo-root .tempo-batch button[aria-pressed="true"] {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+}
+.tempo-root .tempo-batch button:disabled { opacity: .5; }
+.is-mobile .tempo-root .tempo-batch button { min-height: 36px; }
+.tempo-root .tempo-batch-box { font-size: 18px; color: var(--interactive-accent); }
+.tempo-root .tempo-task-row[role="checkbox"] :is(.tempo-label-chip, .tempo-linear-link) { pointer-events: none; }
+.tempo-root .tempo-task-row[aria-disabled="true"] { opacity: .5; }
+
+.tempo-root button.tempo-important[aria-pressed="true"] {
+  color: var(--text-on-accent) !important;
+  background: var(--interactive-accent) !important;
+}
+
 .theme-dark .tempo-window-body {
   background: #1c1d22;
 }
@@ -3688,8 +3801,8 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 
 .tempo-review-panel {
   min-width: 0;
-  padding: 14px 16px;
-  border-radius: 13px;
+  padding: 16px 18px;
+  border-radius: 14px;
   border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
   background: var(--tempo-ui-surface);
 }
@@ -3755,7 +3868,8 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   .tempo-review-chip,
   .tempo-review-scope-tabs button,
   .tempo-review-day-group-head,
-  .tempo-review-canceled-toggle
+  .tempo-review-canceled-toggle,
+  .tempo-review-insights button
 ) {
   appearance: none;
   height: auto;
@@ -3889,15 +4003,25 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.tempo-review-prior-bar {
+  display: block;
+  width: 6px;
+  min-height: 4px;
+  border-radius: 3px 3px 2px 2px;
+  background: color-mix(in srgb, var(--text-muted) 28%, transparent);
+  transition: height 0.16s ease;
 }
 
 .tempo-review-bar {
   display: block;
-  width: min(56%, 24px);
-  min-height: 8px;
+  width: min(52%, 22px);
+  min-height: 6px;
   border-radius: 6px 6px 3px 3px;
   background: linear-gradient(to top, var(--tempo-review-mark-soft), var(--tempo-review-mark));
   transition: opacity 0.12s ease, height 0.16s ease;
@@ -4018,6 +4142,113 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   color: var(--text-normal);
 }
 .tempo-review-month-count[data-level="0"] { color: var(--text-faint); font-weight: 400; }
+
+.tempo-review-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.tempo-review-legend > i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-muted) 32%, transparent);
+}
+
+.tempo-review-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+}
+
+.tempo-root .tempo-review .tempo-review-insights button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  text-align: start;
+  background: color-mix(in srgb, var(--text-normal) 3%, transparent);
+  box-shadow: inset 0 0 0 var(--tempo-hairline, 1px) var(--tempo-ui-border);
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tempo-root .tempo-review .tempo-review-insights button:hover {
+  background: var(--tempo-ui-hover);
+  box-shadow: inset 0 0 0 var(--tempo-hairline, 1px) color-mix(in srgb, var(--tempo-ui-accent) 36%, var(--tempo-ui-border));
+}
+
+.tempo-review-insights button > span {
+  font-size: 10.5px;
+  font-weight: 550;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.tempo-review-insights button > strong {
+  grid-column: 1;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tempo-review-insights button > svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--text-faint);
+}
+
+.tempo-root .tempo-review .tempo-review-insights button[data-insight="late"] {
+  background: color-mix(in srgb, var(--color-orange, #f59e0b) 8%, transparent);
+  box-shadow: inset 0 0 0 var(--tempo-hairline, 1px) color-mix(in srgb, var(--color-orange, #f59e0b) 26%, transparent);
+}
+
+.tempo-root .tempo-review .tempo-review-insights button[data-insight="late"] > span {
+  color: color-mix(in srgb, var(--color-orange, #f59e0b) 78%, var(--text-normal));
+}
+
+.tempo-review-list-panel:focus { outline: none; }
+
+.tempo-review-search {
+  width: 100%;
+  box-sizing: border-box;
+  height: 30px;
+  margin: 8px 0 4px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  background: color-mix(in srgb, var(--text-normal) 3%, transparent);
+  color: var(--text-normal);
+  font-size: 12px;
+}
+
+.tempo-review-search::placeholder { color: var(--text-faint); }
+.tempo-review-search:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--tempo-ui-accent) 55%, var(--tempo-ui-border));
+  background: var(--background-primary);
+}
+
+.tempo-review-late {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-orange, #f59e0b) 14%, transparent);
+  color: color-mix(in srgb, var(--color-orange, #f59e0b) 80%, var(--text-normal));
+  font-size: 10.5px;
+  font-weight: 550;
+}
 
 .tempo-review-details {
   display: grid;
@@ -4372,6 +4603,8 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .is-phone .tempo-review-body { overflow-y: visible; }
 .is-mobile .tempo-review :is(.tempo-review-link, .tempo-review-task, .tempo-review-project, .tempo-review-chip),
 .is-phone .tempo-review :is(.tempo-review-link, .tempo-review-task, .tempo-review-project, .tempo-review-chip) { min-height: 28px; }
+.is-mobile .tempo-review-insights button,
+.is-phone .tempo-review-insights button { min-height: 44px; }
 
 .tempo-calendar-month-header {
   display: flex;
@@ -4619,6 +4852,15 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 }
 .tempo-root button.tempo-label-chip:hover,
 .tempo-root button.tempo-label-suggestion { color: var(--tempo-ui-accent); }
+.tempo-root .tempo-quick-hints button.tempo-label-chip {
+  min-height: 26px;
+  font-size: 12px;
+}
+@media (max-width: 520px), (pointer: coarse) {
+  .tempo-create-shortcuts { display: none; }
+  .tempo-create-shortcuts + .tempo-window-actions { margin-left: auto; }
+  .tempo-root .tempo-quick-hints button.tempo-label-chip { min-height: 34px; }
+}
 .tempo-label-pair { gap: 1px; }
 .tempo-label-pair > :last-child { flex-shrink: 0; }
 .tempo-attachment-picker {
@@ -4727,4 +4969,8 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   color: var(--text-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.tempo-root :is(input, textarea, select, [role="switch"], .tempo-attachment-drop)[aria-label] {
+  --no-tooltip: true;
 }

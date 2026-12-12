@@ -4608,6 +4608,15 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   white-space: nowrap;
   overflow: hidden;
 }
+.tempo-root button.tempo-label-removable {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tempo-label-removable > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .tempo-root button.tempo-label-chip:hover,
 .tempo-root button.tempo-label-suggestion { color: var(--tempo-ui-accent); }
 .tempo-label-pair { gap: 1px; }

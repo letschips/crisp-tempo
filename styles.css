@@ -36,7 +36,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  padding: 24px 32px;
+  padding: 10px 32px 24px;
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
@@ -136,17 +136,16 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 }
 
 /* ==========================================================================
-   Header & Filter Bar (Crisp Pulse Header Architecture)
+   Header & Filter Bar
    ========================================================================== */
 
 .tempo-header {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 0;
   position: relative;
   flex-shrink: 0;
-  border-bottom: 1px solid transparent;
 }
 
 .tempo-header-top {
@@ -158,21 +157,73 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   gap: 16px;
 }
 
-/* Match Crisp Pulse: accent at the centre, fading at both ends */
-.tempo-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--color-accent, var(--tempo-ui-accent, #5363cb)),
-    transparent
-  );
-  pointer-events: none;
+.tempo-header-date {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tempo-week {
+  display: flex;
+  gap: clamp(2px, 0.6cqi, 8px);
+}
+
+.tempo-week button.tempo-week-day {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  width: 42px;
+  height: 50px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.tempo-week-day span {
+  font-size: 11px;
+  line-height: 15px;
+  color: color-mix(in srgb, var(--text-normal) 66%, transparent);
+}
+
+.tempo-week-day time {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+.tempo-week-day:hover time {
+  background: var(--tempo-ui-hover);
+  color: var(--text-normal);
+}
+
+.tempo-week-day[aria-pressed="true"] time {
+  box-shadow: inset 0 0 0 1px var(--tempo-ui-accent);
+  color: var(--text-normal);
+}
+
+.tempo-week-day[aria-current="date"] time {
+  background: var(--tempo-ui-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+.tempo-week button.tempo-week-day:focus-visible {
+  outline: 2px solid var(--text-normal);
+  outline-offset: 2px;
+}
+
+@container tempo-pane (max-width: 900px) {
+  .tempo-week { display: none; }
 }
 
 .tempo-title-group {
@@ -183,15 +234,15 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 }
 
 .tempo-title-icon {
-  width: 32px;
-  height: 32px;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--tempo-ui-surface);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tempo-ui-accent) 24%, transparent), var(--tempo-ui-hover));
   color: var(--text-normal);
   border: 1px solid var(--tempo-ui-border);
-  border-radius: 10px;
+  border-radius: 13px;
   box-shadow: inset 0 1px 0 var(--tempo-glass-rim);
   flex-shrink: 0;
   font-weight: 700;
@@ -1984,6 +2035,21 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   gap: 6px;
 }
 
+.tempo-start-time,
+.tempo-start-time label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.tempo-start-time label { cursor: pointer; }
+.tempo-start-time input[type="time"] {
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
 .tempo-window-date-input {
   background: var(--tempo-ui-hover);
   border: 1px solid var(--tempo-ui-border);
@@ -3688,19 +3754,40 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   .tempo-process-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+.tempo-task-calendar { container: tempo-calendar / inline-size; }
+
 .tempo-calendar-body {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   align-items: start;
-  gap: 16px 24px;
-  padding: 16px;
+  gap: 16px;
+  padding: 14px clamp(8px, 3cqi, 28px);
   min-height: 0;
   overflow-y: auto;
 }
 
 .tempo-calendar-month,
 .tempo-calendar-agenda { min-width: 0; }
+
+.tempo-calendar-agenda {
+  border-top: 1px solid var(--tempo-ui-border);
+  padding-top: 14px;
+}
+
+@container tempo-calendar (min-width: 660px) {
+  .tempo-calendar-body {
+    grid-template-columns: clamp(294px, 43%, 450px) minmax(0, 1fr);
+    gap: 3cqi;
+    padding-block: 22px;
+  }
+  .tempo-calendar-agenda {
+    border-top: 0;
+    border-inline-start: 1px solid var(--tempo-ui-border);
+    padding: 0 0 0 2.5cqi;
+    min-height: 100%;
+  }
+}
 
 .tempo-review {
   container: tempo-review / inline-size;
@@ -4641,25 +4728,48 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-calendar-month-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 4px;
+  padding-inline-start: 8px;
+  margin-bottom: 14px;
 }
 
 .tempo-calendar-month-header h2 {
-  margin: 0;
+  margin: 0 auto 0 0;
   color: var(--text-normal);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
+}
+
+.tempo-root :is(.tempo-calendar-month-header, .tempo-schedule-modes) button.tempo-action-btn {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 10px;
+  height: 30px;
+  color: var(--text-muted);
+}
+
+.tempo-root .tempo-calendar-month-header button.tempo-action-btn {
+  width: 36px;
+  height: 34px;
+  padding: 0;
+}
+.tempo-calendar-month-header .tempo-action-btn svg { width: 18px; height: 18px; }
+@container tempo-calendar (max-width: 659px) {
+  .tempo-root :is(.tempo-calendar-month-header, .tempo-schedule-modes) button.tempo-action-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 .tempo-calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
+  row-gap: clamp(2px, 0.6cqi, 6px);
 }
 
 .tempo-calendar-weekday {
+  padding-block: 4px 9px;
+  border-bottom: 1px solid var(--tempo-ui-border);
   text-align: center;
   color: var(--text-muted);
   font-size: 11px;
@@ -4673,50 +4783,80 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   justify-content: flex-start;
   gap: 2px;
   height: 46px;
-  padding: 5px 1px;
+  padding: 2px 0 0;
   border: 0;
   border-radius: 7px;
-  background: var(--tempo-control-bg);
+  background: transparent;
   color: var(--text-normal);
   box-shadow: none;
-  font-size: 12px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
-.tempo-root button.tempo-calendar-day.is-outside { color: var(--text-muted); }
-.tempo-root button.tempo-calendar-day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--tempo-ui-accent); }
-.tempo-root button.tempo-calendar-day:hover { background: var(--tempo-control-hover); }
-.tempo-root button.tempo-calendar-day[aria-pressed="true"] {
-  background: var(--text-normal);
-  color: var(--background-primary);
+.tempo-calendar-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.tempo-root button.tempo-calendar-day.is-outside { color: var(--text-faint); }
+.tempo-calendar-day:hover .tempo-calendar-number { background: var(--tempo-ui-hover); }
+.tempo-calendar-day[aria-pressed="true"] .tempo-calendar-number {
+  box-shadow: inset 0 0 0 1.5px var(--tempo-ui-accent);
+  background: color-mix(in srgb, var(--tempo-ui-accent) 10%, transparent);
+  font-weight: 600;
+}
+.tempo-calendar-day[aria-current="date"] .tempo-calendar-number {
+  background: var(--tempo-ui-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
 }
 .tempo-root button.tempo-calendar-day:focus-visible {
   outline: 2px solid var(--tempo-ui-accent);
   outline-offset: 1px;
 }
-.tempo-calendar-day small {
+.tempo-calendar-marks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 14px;
+}
+.tempo-calendar-day small,
+.tempo-calendar-agenda .tempo-group-count {
   min-width: 15px;
   padding: 0 3px;
   border-radius: 8px;
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--text-normal) 9%, transparent);
   text-align: center;
   font-size: 10px;
+  font-weight: 600;
   line-height: 14px;
 }
 
-.tempo-calendar-event-dot {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 5px;
-  height: 5px;
+.tempo-calendar-event-dot,
+.tempo-calendar-events .tempo-group-header::before {
+  content: "";
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--tempo-ui-accent);
 }
 
-.tempo-root button.tempo-calendar-day.is-outside .tempo-calendar-event-dot {
-  opacity: 0.55;
+.tempo-calendar-agenda .tempo-group-header {
+  justify-content: flex-start;
+  gap: 7px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 12px;
+  padding-block: 12px 8px;
+}
+.tempo-calendar-agenda .tempo-group-count {
+  font-size: 11px;
+  min-width: 18px;
+  line-height: 18px;
 }
 
 .tempo-calendar-empty {
@@ -4726,10 +4866,18 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 }
 
 .tempo-calendar-agenda-title {
-  margin: 0 0 10px;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   color: var(--text-normal);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
+}
+.tempo-calendar-agenda-title span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .tempo-calendar-events { margin-bottom: 14px; }
@@ -4745,13 +4893,16 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 
 .tempo-calendar-agenda-heading {
   justify-content: space-between;
-  margin-bottom: 10px;
+  min-height: 34px;
+  padding: 0 0 12px 8px;
+  border-bottom: 1px solid var(--tempo-ui-border);
+  margin-bottom: 4px;
 }
 
-.tempo-calendar-agenda-heading .tempo-calendar-agenda-title { margin: 0; }
-.tempo-schedule-modes { gap: 3px; padding: 2px; border-radius: 7px; background: var(--tempo-control-bg); }
-.tempo-root .tempo-schedule-modes button[aria-pressed="true"] {
-  background: var(--tempo-ui-surface);
+.tempo-schedule-modes { gap: 2px; padding: 2px; border-radius: 8px; background: var(--tempo-ui-hover); }
+.tempo-root .tempo-schedule-modes button.tempo-action-btn[aria-pressed="true"] {
+  background: var(--tempo-ui-surface) !important;
+  box-shadow: var(--tempo-shadow-button) !important;
   color: var(--text-normal);
 }
 

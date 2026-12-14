@@ -2,6 +2,10 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.38.1] - 2026-12-14
+
+修复任务改期写入失败后，重试可能误报已保存的问题。新旧版本可正常配合使用；要修复改期失败后的重试问题，请将 Tempo 升至 0.38.1、Launchpad 升至 0.18.4 或更高版本。
+
 ## [0.38.0] - 2026-12-14
 
 优化使用体验

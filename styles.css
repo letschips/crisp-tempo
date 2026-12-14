@@ -3609,10 +3609,17 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 /* Dialogs on a phone: stay clear of the status bar, Obsidian's floating header and its bottom bar,
    so the close button and the footer can be tapped. */
 .is-phone .tempo-modal-backdrop {
+  --tempo-nav-offset: min(56px, var(--navbar-bottom-offset, env(safe-area-inset-bottom, 0px)));
+  --tempo-nav-space: max(0px, var(--navbar-height, 56px) + var(--tempo-nav-offset) - var(--keyboard-height, 0px));
+  max-height: calc(100vh - var(--keyboard-height, 0px));
   padding:
     calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--header-height, 48px) + 8px)
     12px
-    calc(var(--navbar-height, 56px) + var(--navbar-bottom-offset, env(safe-area-inset-bottom, 0px)) + 12px);
+    calc(12px + var(--tempo-nav-space));
+}
+
+.is-phone .tempo-window-body > .tempo-window-field {
+  flex-shrink: 0;
 }
 
 /* Header actions share one height; icon-only ones are square. */

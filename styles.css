@@ -1072,6 +1072,59 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   bottom: 0;
 }
 
+/* Subtasks use the same tree: the head mark rolls up progress, each subtask and the add row hang
+   off the line. Rows vary in height, so the elbow meets each row at its middle. */
+.tempo-subtasks {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.tempo-subtasks-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.tempo-subtasks-arc {
+  color: var(--interactive-accent);
+}
+
+.tempo-subtask-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tempo-subtasks .tempo-subtasks-tree > * {
+  position: relative;
+  min-height: 28px;
+  padding: 2px 0 2px 18px;
+  box-sizing: border-box;
+}
+
+.tempo-subtasks .tempo-subtasks-tree > *::before,
+.tempo-subtasks .tempo-subtasks-tree > *:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  top: 0;
+  border-left: 1px solid var(--background-modifier-border);
+  pointer-events: none;
+}
+
+.tempo-subtasks .tempo-subtasks-tree > *::before {
+  width: 7px;
+  height: 50%;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom-left-radius: 6px;
+}
+
+.tempo-subtasks .tempo-subtasks-tree > *:not(:last-child)::after {
+  bottom: 0;
+}
+
 /* Crisp Focus time on the task: total, start buttons or the running state, session counts. */
 .tempo-focus-section {
   margin-top: -4px;

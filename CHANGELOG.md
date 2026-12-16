@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.44.0] - 2026-12-16
+
+### Added
+
+- 今日视图和收集箱里，↑↓ 会按显示顺序走进已展开的子任务；收起子任务后从父任务继续。
+
 ## [0.43.0] - 2026-12-16
 
 ### Added

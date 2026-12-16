@@ -172,9 +172,92 @@ func reminderObject(_ r: EKReminder) -> [String: Any] {
     "priority": priorityName(r.priority),
     "completed": r.isCompleted,
     "recurring": r.hasRecurrenceRules,
+    "recurrence": (r.recurrenceRules ?? []).map(recurrenceObject),
     "completedAt": millis(r.completionDate),
     "modifiedAt": millis(r.lastModifiedDate),
   ]
+}
+
+/// EventKit's rule as it is; Tempo maps it (src/core/reminder-recurrence.ts). Empty lists are left out.
+func recurrenceObject(_ rule: EKRecurrenceRule) -> [String: Any] {
+  var o: [String: Any] = ["interval": rule.interval]
+  switch rule.frequency {
+  case .daily: o["frequency"] = "daily"
+  case .weekly: o["frequency"] = "weekly"
+  case .monthly: o["frequency"] = "monthly"
+  case .yearly: o["frequency"] = "yearly"
+  @unknown default: o["frequency"] = "unknown"
+  }
+  if let days = rule.daysOfTheWeek, !days.isEmpty {
+    o["daysOfWeek"] = days.map { ["day": $0.dayOfTheWeek.rawValue, "week": $0.weekNumber] }
+  }
+  func ints(_ key: String, _ list: [NSNumber]?) {
+    if let list, !list.isEmpty { o[key] = list.map { $0.intValue } }
+  }
+  ints("daysOfMonth", rule.daysOfTheMonth)
+  ints("monthsOfYear", rule.monthsOfTheYear)
+  ints("weeksOfYear", rule.weeksOfTheYear)
+  ints("daysOfYear", rule.daysOfTheYear)
+  ints("setPositions", rule.setPositions)
+  if let end = rule.recurrenceEnd {
+    if end.occurrenceCount > 0 { o["count"] = end.occurrenceCount }
+    else if let date = end.endDate {
+      let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+      o["endDate"] = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+  }
+  return o
+}
+
+func recurrenceRule(_ value: Any) throws -> EKRecurrenceRule {
+  let bad = HelperError(code: "bad_request", message: "recurrence must be a list of rules.")
+  guard let o = value as? [String: Any], let name = o["frequency"] as? String else { throw bad }
+  let frequency: EKRecurrenceFrequency
+  switch name {
+  case "daily": frequency = .daily
+  case "weekly": frequency = .weekly
+  case "monthly": frequency = .monthly
+  case "yearly": frequency = .yearly
+  default: throw bad
+  }
+  let interval = max(1, (o["interval"] as? Int) ?? 1)
+  func numbers(_ key: String) -> [NSNumber]? {
+    guard let list = o[key] as? [Int], !list.isEmpty else { return nil }
+    return list.map { NSNumber(value: $0) }
+  }
+  var days: [EKRecurrenceDayOfWeek]? = nil
+  if let list = o["daysOfWeek"] as? [[String: Any]], !list.isEmpty {
+    days = try list.map { item in
+      guard let raw = item["day"] as? Int, let day = EKWeekday(rawValue: raw) else { throw bad }
+      let week = (item["week"] as? Int) ?? 0
+      return week == 0 ? EKRecurrenceDayOfWeek(day) : EKRecurrenceDayOfWeek(day, weekNumber: week)
+    }
+  }
+  var end: EKRecurrenceEnd? = nil
+  if let count = o["count"] as? Int, count > 0 {
+    end = EKRecurrenceEnd(occurrenceCount: count)
+  } else if let day = o["endDate"] as? String {
+    guard let (y, m, d) = parseDay(day) else { throw bad }
+    var c = DateComponents()
+    c.year = y; c.month = m; c.day = d; c.hour = 23; c.minute = 59; c.second = 59
+    guard let date = Calendar.current.date(from: c) else { throw bad }
+    end = EKRecurrenceEnd(end: date)
+  }
+  return EKRecurrenceRule(recurrenceWith: frequency, interval: interval, daysOfTheWeek: days,
+                          daysOfTheMonth: numbers("daysOfMonth"), monthsOfTheYear: numbers("monthsOfYear"),
+                          weeksOfTheYear: numbers("weeksOfYear"), daysOfTheYear: numbers("daysOfYear"),
+                          setPositions: numbers("setPositions"), end: end)
+}
+
+/// Replaces the reminder's rules; null or [] removes them. Written after the due date.
+func setRecurrence(_ reminder: EKReminder, _ value: Any?) throws {
+  let list: [Any]
+  if value == nil || value is NSNull { list = [] }
+  else if let given = value as? [Any] { list = given }
+  else { throw HelperError(code: "bad_request", message: "recurrence must be a list of rules.") }
+  let rules = try list.map(recurrenceRule)
+  for rule in reminder.recurrenceRules ?? [] { reminder.removeRecurrenceRule(rule) }
+  for rule in rules { reminder.addRecurrenceRule(rule) }
 }
 
 func fetchReminders(_ predicate: NSPredicate) -> [EKReminder] {
@@ -303,6 +386,8 @@ func runApplyReminders(_ request: [String: Any]) throws -> [String: Any] {
         case (nil, nil): return false
         case let (x as String, y as String): return x != y
         case let (x as Bool, y as Bool): return x != y
+        case let (x as NSArray, y as NSArray): return !x.isEqual(y)
+        case let (x as NSDictionary, y as NSDictionary): return !x.isEqual(y)
         default: return true
         }
       }
@@ -319,6 +404,7 @@ func runApplyReminders(_ request: [String: Any]) throws -> [String: Any] {
         reminder.notes = notes.isEmpty ? nil : notes
       }
       if update.keys.contains("due") { try setDue(reminder, update["due"]) }
+      if update.keys.contains("recurrence") { try setRecurrence(reminder, update["recurrence"]) }
       // Only a different level is written, so a reminder at 3 ("high") is not rewritten to 1.
       if let priority = update["priority"] as? String, priorityName(reminder.priority) != priority {
         reminder.priority = priorityValue(priority)
@@ -352,6 +438,7 @@ func runApplyReminders(_ request: [String: Any]) throws -> [String: Any] {
     if let priority = create["priority"] as? String { reminder.priority = priorityValue(priority) }
     do {
       if let due = create["due"], !(due is NSNull) { try setDue(reminder, due) }
+      if let recurrence = create["recurrence"], !(recurrence is NSNull) { try setRecurrence(reminder, recurrence) }
       try store.save(reminder, commit: false)
       created.append((key, reminder))
     } catch let error as HelperError {

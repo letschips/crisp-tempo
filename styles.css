@@ -5514,6 +5514,9 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   color: var(--text-muted);
   font-size: 11.5px;
   line-height: 1.4;
+  /* Long-press edits the label: no iOS callout or text selection on the way. */
+  -webkit-touch-callout: none;
+  user-select: none;
   cursor: pointer;
 }
 .tempo-root button.tempo-label-pill:hover { color: var(--text-normal); }

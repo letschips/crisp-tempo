@@ -2,6 +2,16 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.52.0] - 2026-12-16
+
+### Added
+
+- 手机上长按侧栏的标签直接打开编辑窗口，不用先点「管理」。
+
+### Changed
+
+- 任务右键菜单每一项都配了图标，文字和「复制链接」「删除任务」对齐，与项目、周期的右键菜单样式一致。
+
 ## [0.51.0] - 2026-12-16
 
 ### Added

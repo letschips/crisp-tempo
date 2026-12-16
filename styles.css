@@ -5491,6 +5491,54 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 }
 .tempo-root button.tempo-label-chip:hover,
 .tempo-root button.tempo-label-suggestion { color: var(--tempo-ui-accent); }
+.tempo-label-removable.is-excluded > span { text-decoration: line-through; }
+.tempo-label-browser { margin-top: 14px; }
+.tempo-label-browser-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 2px 6px 4px;
+}
+.tempo-root button.tempo-label-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  background: var(--tempo-ui-hover);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.tempo-root button.tempo-label-pill:hover { color: var(--text-normal); }
+.tempo-root button.tempo-label-pill.is-included {
+  background: var(--tempo-ui-accent);
+  color: var(--text-on-accent);
+}
+.tempo-root button.tempo-label-pill.is-excluded { color: var(--text-faint); }
+.tempo-label-pill.is-excluded .tempo-label-pill-name { text-decoration: line-through; }
+.tempo-label-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-label-pill-count { font-size: 10px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.tempo-root button.tempo-label-mode {
+  height: auto;
+  padding: 1px 6px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.tempo-root button.tempo-label-mode:not(:disabled):hover { color: var(--tempo-ui-accent); }
+.tempo-root button.tempo-label-mode:disabled { opacity: 0.5; cursor: default; }
+.tempo-mobile-nav-modal .tempo-label-browser { margin: 0 0 18px; }
+.tempo-mobile-nav-modal .tempo-label-browser-chips { padding: 2px 0 0; }
 .tempo-quick-preview,
 .tempo-quick-start,
 .tempo-quick-due {
@@ -5673,3 +5721,102 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-root :is(input, textarea, select, [role="switch"], .tempo-attachment-drop)[aria-label] {
   --no-tooltip: true;
 }
+
+/* Label timeline in Review (0.49.0): time runs down, one lane per Tempo label. Palette from Crisp Pulse,
+   checked for adjacent colour-vision separation in both themes. */
+.tempo-root {
+  --pulse-domain-writing: #4b4fa0; --pulse-domain-product: #af5b30; --pulse-domain-design: #1d6fb8;
+  --pulse-domain-reading: #187943; --pulse-domain-life: #a14e89; --pulse-domain-amber: #8a6a00;
+  --pulse-domain-teal: #008a9c; --pulse-domain-red: #b03b3e;
+}
+body.theme-dark .tempo-root {
+  --pulse-domain-writing: #8a87e1; --pulse-domain-product: #c6764a; --pulse-domain-design: #4a9ad9;
+  --pulse-domain-reading: #339c60; --pulse-domain-life: #c36da8; --pulse-domain-amber: #c2951a;
+  --pulse-domain-teal: #38a8c2; --pulse-domain-red: #d9696b;
+}
+.tempo-review .tempo-card-header-actions[hidden] { display: none; }
+.tempo-review-view-switch { margin-left: 10px; }
+.tempo-ltl .tempo-review-heading { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.tempo-ltl .tempo-review-heading-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.tempo-ltl-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tempo-root button.tempo-ltl-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  padding: 4px 9px;
+  border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  border-radius: 999px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.tempo-root button.tempo-ltl-legend-item[aria-pressed="true"] { background: var(--tempo-ui-hover); border-color: var(--text-faint); }
+.tempo-ltl-legend-item[data-quiet] { opacity: 0.6; }
+.tempo-ltl-legend-item > i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.tempo-ltl-legend-name { font-weight: 600; white-space: nowrap; }
+.tempo-ltl-legend-stats { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.tempo-ltl-board { position: relative; overflow-x: auto; overflow-y: visible; }
+.tempo-ltl-canvas { position: relative; }
+.tempo-ltl-empty { padding: 28px 8px; color: var(--text-muted); font-size: 12px; text-align: center; }
+.tempo-ltl-svg { position: absolute; left: 0; overflow: visible; }
+.tempo-ltl-rule { stroke: var(--tempo-ui-border); stroke-width: 1; stroke-dasharray: 2 4; }
+.is-major > .tempo-ltl-rule { stroke-dasharray: none; opacity: 0.7; }
+.tempo-ltl-tick { fill: var(--text-faint); font-size: 10px; font-variant-numeric: tabular-nums; }
+.is-major > .tempo-ltl-tick { fill: var(--text-muted); font-weight: 600; }
+.tempo-ltl-lane { stroke-width: 1; opacity: 0.22; }
+.tempo-ltl-run { opacity: 0.16; }
+.tempo-ltl-link { stroke: var(--text-faint); stroke-width: 1; opacity: 0.6; }
+.tempo-ltl-dot { stroke: var(--tempo-ui-surface, var(--background-primary)); stroke-width: 1.5; }
+.tempo-ltl-dot.is-selected { stroke: var(--text-normal); stroke-width: 2; }
+.tempo-ltl-cards { position: absolute; }
+.tempo-ltl-card { position: absolute; height: 24px; min-width: 0; }
+.tempo-ltl-card[data-dim] { opacity: 0.25; }
+.tempo-ltl-card:has(.tempo-ltl-cluster) { z-index: 3; }
+.tempo-root button.tempo-ltl-card-btn,
+.tempo-root button.tempo-ltl-cluster-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 9px;
+  border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  border-radius: 7px;
+  box-shadow: none;
+  background: var(--tempo-ui-surface, var(--background-primary));
+  color: var(--text-normal);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.tempo-root button.tempo-ltl-card-btn:hover,
+.tempo-root button.tempo-ltl-cluster-item:hover { background: var(--tempo-ui-hover); }
+.tempo-root button.tempo-ltl-card-btn[aria-pressed="true"] { border-color: var(--tempo-ui-accent); }
+.tempo-ltl-card-dots { display: inline-flex; gap: 2px; flex-shrink: 0; }
+.tempo-ltl-card-dots > i { width: 6px; height: 6px; border-radius: 50%; }
+.tempo-ltl-card-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-ltl-card-more { flex-shrink: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.tempo-ltl-cluster {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  max-width: 320px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  border-radius: 9px;
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+.tempo-root .tempo-ltl-cluster button.tempo-ltl-cluster-item { width: 100%; border-color: transparent; background: transparent; }
+.tempo-ltl-cluster-date { margin-left: auto; flex-shrink: 0; color: var(--text-faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }

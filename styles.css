@@ -1002,6 +1002,76 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   text-decoration: underline;
 }
 
+/* Links group: a header mark and a tree of source → Linear → outcome. The 16px mark's centre
+   (8px) carries the tree line; each item is indented 18px and its label column is 57px, so
+   labels and values line up with the 75px | 1fr property grid above. */
+.tempo-links {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.tempo-links-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.tempo-links-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  color: var(--color-green, #10b981);
+}
+
+.tempo-links-mark.is-done {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--color-green, #10b981) 16%, transparent);
+}
+
+.tempo-links-title {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tempo-links-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 57px minmax(0, 1fr);
+  align-items: center;
+  min-height: 30px;
+  padding-left: 18px;
+}
+
+/* The elbow into this item, and the line on to the next one. */
+.tempo-links-item::before,
+.tempo-links-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  top: 0;
+  border-left: 1px solid var(--background-modifier-border);
+  pointer-events: none;
+}
+
+.tempo-links-item::before {
+  width: 7px;
+  height: 15px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom-left-radius: 6px;
+}
+
+.tempo-links-item:not(:last-child)::after {
+  bottom: 0;
+}
+
 /* Crisp Focus time on the task: total, start buttons or the running state, session counts. */
 .tempo-focus-section {
   margin-top: -4px;

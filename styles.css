@@ -5826,3 +5826,10 @@ body.theme-dark .tempo-root {
   .tempo-root button.tempo-ltl-card-btn { gap: 5px; padding: 0 7px; }
   .tempo-ltl-legend-item { font-size: 11px; }
 }
+
+/* Label autocomplete: existing labels under the label inputs */
+.tempo-root button.tempo-label-suggestion.is-active {
+  background: var(--tempo-ui-hover);
+  box-shadow: inset 0 0 0 1px var(--tempo-ui-accent);
+}
+.is-mobile .tempo-root .tempo-label-suggestions button.tempo-label-chip { padding: 5px 10px; font-size: 13px; }

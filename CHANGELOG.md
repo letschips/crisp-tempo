@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.45.0] - 2026-12-16
+
+### Added
+
+- 按 Esc 逐层返回：选中子任务时先回到父任务，再按一次取消选中。
+
 ## [0.44.0] - 2026-12-16
 
 ### Added

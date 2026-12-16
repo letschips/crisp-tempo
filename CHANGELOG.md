@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.53.0] - 2026-12-16
+
+### Added
+
+- 手机上长按项目或周期直接打开编辑窗口，和长按标签一样；轻点仍是打开项目。之前手机的「清单、项目与周期」面板里没有编辑入口。
+
 ## [0.52.0] - 2026-12-16
 
 ### Added

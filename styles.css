@@ -428,6 +428,9 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-nav-item {
   height: 32px;
   padding: 0 10px;
+  /* Projects and cycles edit on a long press: no iOS callout or text selection. */
+  -webkit-touch-callout: none;
+  user-select: none;
   border-radius: 8px;
   display: flex;
   align-items: center;

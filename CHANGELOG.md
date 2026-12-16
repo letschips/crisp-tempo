@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.43.0] - 2026-12-16
+
+### Added
+
+- 收集箱的子任务计数也可点开，展开树状子任务列表；与今日视图共用展开状态。
+
 ## [0.42.0] - 2026-12-16
 
 ### Added

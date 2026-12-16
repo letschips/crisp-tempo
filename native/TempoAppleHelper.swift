@@ -19,8 +19,9 @@
 //                               A repeating item also carries "doneOccurrences": recent finished copies
 //                               ({"due","completedAt"}) in its list with its title, which Reminders adds
 //                               each time an occurrence is finished (the item itself moves to its next date)
-//   apply-reminders             {"updates":[{"id","externalId","listId"?,"title"?,"notes"?,"due"?,"completed"?,"expect"?}],
-//                                "creates":[{"key","listId","title","notes"?,"due"?}]}
+//   apply-reminders             {"updates":[{"id","externalId","listId"?,"title"?,"notes"?,"due"?,"priority"?,"completed"?,"expect"?}],
+//                                "creates":[{"key","listId","title","notes"?,"due"?,"priority"?}]}
+//                               priority is "none", "low", "medium" or "high" (EventKit 0, 6–9, 5, 1–4)
 //                               an update whose "expect" values no longer match the reminder is refused
 //                               with code "changed" (edited elsewhere since it was read)
 //   events                      {"from":ms,"to":ms,"calendars":[id]|null}: events overlapping the range
@@ -139,6 +140,25 @@ func dueString(_ comps: DateComponents?) -> Any {
   return String(format: "%04d-%02d-%02d", local.year ?? 0, local.month ?? 0, local.day ?? 0)
 }
 
+/// Reminders shows four priorities; EventKit stores 0 (none), 1–4 (high), 5 (medium) and 6–9 (low).
+func priorityName(_ value: Int) -> String {
+  switch value {
+  case 1...4: return "high"
+  case 5: return "medium"
+  case 6...9: return "low"
+  default: return "none"
+  }
+}
+
+func priorityValue(_ name: String) -> Int {
+  switch name {
+  case "high": return 1
+  case "medium": return 5
+  case "low": return 9
+  default: return 0
+  }
+}
+
 func reminderObject(_ r: EKReminder) -> [String: Any] {
   [
     "id": r.calendarItemIdentifier,
@@ -149,6 +169,7 @@ func reminderObject(_ r: EKReminder) -> [String: Any] {
     "notes": r.notes ?? "",
     "due": dueString(r.dueDateComponents),
     "dueHasTime": r.dueDateComponents?.hour != nil,
+    "priority": priorityName(r.priority),
     "completed": r.isCompleted,
     "recurring": r.hasRecurrenceRules,
     "completedAt": millis(r.completionDate),
@@ -298,6 +319,10 @@ func runApplyReminders(_ request: [String: Any]) throws -> [String: Any] {
         reminder.notes = notes.isEmpty ? nil : notes
       }
       if update.keys.contains("due") { try setDue(reminder, update["due"]) }
+      // Only a different level is written, so a reminder at 3 ("high") is not rewritten to 1.
+      if let priority = update["priority"] as? String, priorityName(reminder.priority) != priority {
+        reminder.priority = priorityValue(priority)
+      }
       if let completed = update["completed"] as? Bool { reminder.isCompleted = completed }
       try store.save(reminder, commit: false)
       var object = reminderObject(reminder)
@@ -324,6 +349,7 @@ func runApplyReminders(_ request: [String: Any]) throws -> [String: Any] {
     reminder.calendar = list
     reminder.title = create["title"] as? String ?? ""
     if let notes = create["notes"] as? String, !notes.isEmpty { reminder.notes = notes }
+    if let priority = create["priority"] as? String { reminder.priority = priorityValue(priority) }
     do {
       if let due = create["due"], !(due is NSNull) { try setDue(reminder, due) }
       try store.save(reminder, commit: false)
@@ -589,7 +615,7 @@ func handle(_ command: String, _ request: [String: Any]) throws -> [String: Any]
   case "apply-events":
     return try runApplyEvents(request)
   case "version":
-    return ["version": 3]
+    return ["version": 4]
   default:
     throw HelperError(code: "bad_request", message: "Unknown command: \(command)")
   }

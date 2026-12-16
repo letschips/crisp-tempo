@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.46.0] - 2026-12-16
+
+### Added
+
+- 提醒事项同步支持优先级：两边修改都会同步，Tempo 的「紧急」在提醒事项里显示为高。
+
 ## [0.45.3] - 2026-12-16
 
 ### Fixed

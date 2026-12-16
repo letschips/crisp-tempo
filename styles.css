@@ -5749,14 +5749,15 @@ body.theme-dark .tempo-root {
 .tempo-ltl-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tempo-root button.tempo-ltl-legend-item {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
   min-width: 0;
   max-width: 100%;
   height: auto;
-  padding: 4px 9px;
+  padding: 5px 10px 5px;
   border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
-  border-radius: 999px;
+  border-radius: 9px;
   box-shadow: none;
   background: transparent;
   color: var(--text-normal);
@@ -5765,7 +5766,13 @@ body.theme-dark .tempo-root {
 }
 .tempo-root button.tempo-ltl-legend-item[aria-pressed="true"] { background: var(--tempo-ui-hover); border-color: var(--text-faint); }
 .tempo-ltl-legend-item[data-quiet] { opacity: 0.6; }
-.tempo-ltl-legend-item > i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.tempo-ltl-legend-top { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.tempo-ltl-legend-top > i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+/* Mini activity strip under each label: 10–12 bars, one shared scale. */
+.tempo-ltl-spark { display: flex; align-items: flex-end; gap: 1px; width: 100%; height: 10px; pointer-events: none; }
+.tempo-ltl-spark > i { flex: 1 1 0; min-width: 0; border-radius: 1px 1px 0 0; background: var(--tempo-ltl-color, var(--text-muted)); opacity: 0.8; }
+.tempo-ltl-spark > i.is-empty { height: 1px; background: var(--tempo-ui-border); opacity: 1; }
+.tempo-ltl-legend-item[data-quiet] .tempo-ltl-spark > i:not(.is-empty) { opacity: 0.4; }
 .tempo-ltl-legend-name { font-weight: 600; white-space: nowrap; }
 .tempo-ltl-legend-stats { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .tempo-ltl-board { position: relative; overflow-x: auto; overflow-y: visible; }
@@ -5828,6 +5835,64 @@ body.theme-dark .tempo-root {
 }
 .tempo-root .tempo-ltl-cluster button.tempo-ltl-cluster-item { width: 100%; border-color: transparent; background: transparent; }
 .tempo-ltl-cluster-date { margin-left: auto; flex-shrink: 0; color: var(--text-faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.tempo-ltl-spine { stroke: color-mix(in srgb, var(--text-normal) 22%, transparent); stroke-width: 1; }
+.tempo-ltl-thread { stroke: color-mix(in srgb, var(--text-normal) 16%, transparent); stroke-width: 1; }
+.tempo-ltl-spine-dot { stroke: var(--tempo-ui-surface, var(--background-primary)); stroke-width: 1.25; }
+.tempo-ltl-leader line, .tempo-ltl-leader path { stroke: color-mix(in srgb, var(--text-normal) 20%, transparent); stroke-width: 1; }
+.tempo-ltl-leader .is-branch { stroke-dasharray: 2 2; }
+/* Hovering a card lights its row from lane to card. */
+.tempo-ltl-ev.is-hl .tempo-ltl-thread, .tempo-ltl-ev.is-hl .tempo-ltl-link { stroke: var(--tempo-ltl-color); stroke-width: 1.75; opacity: 1; }
+.tempo-ltl-dot.is-hl { stroke: var(--text-normal); stroke-width: 1.75; }
+.tempo-ltl-spine-dot.is-hl { stroke: var(--text-normal); stroke-width: 1.5; }
+.tempo-ltl-leader.is-hl line, .tempo-ltl-leader.is-hl path { stroke: color-mix(in srgb, var(--text-normal) 60%, transparent); stroke-width: 1.5; stroke-dasharray: none; }
+.tempo-ltl-hover {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  padding: 9px 11px;
+  border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  border-radius: 11px;
+  background: var(--background-primary);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.14);
+}
+.theme-dark .tempo-ltl-hover { box-shadow: 0 8px 24px rgb(0 0 0 / 0.44); }
+.tempo-ltl-hover-title { color: var(--text-normal); font-size: 12.5px; font-weight: 600; line-height: 1.35; word-break: break-word; }
+.tempo-ltl-hover-meta { margin-top: 3px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tempo-ltl-hover-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.tempo-ltl-hover-tag { padding: 1px 6px; border-radius: 5px; background: var(--tempo-ui-hover); color: var(--text-muted); font-size: 10.5px; }
+.tempo-ltl-hover-tag.is-lane { color: var(--text-normal); background: color-mix(in srgb, var(--tempo-ltl-color) 14%, var(--background-primary)); border: 1px solid color-mix(in srgb, var(--tempo-ltl-color) 35%, transparent); }
+/* Jump marker: a band that fades after the scroll lands. */
+.tempo-ltl-jump { animation: tempo-ltl-jump-fade 2.4s both; }
+.tempo-ltl-jump-band { fill: var(--tempo-ui-accent, var(--interactive-accent)); fill-opacity: 0.16; }
+.tempo-ltl-jump-line { stroke: var(--tempo-ui-accent, var(--interactive-accent)); stroke-width: 2; }
+@keyframes tempo-ltl-jump-fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tempo-ltl-jump { animation-timing-function: step-end; } }
+.tempo-ltl-jump-anchor { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+/* Weekly strip: completions per week, a week opens its tasks by day. */
+.tempo-ltl-weeks { margin-bottom: 10px; padding: 8px 10px 6px; border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); border-radius: 10px; color: var(--text-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.tempo-ltl-week-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.tempo-ltl-week-heading strong { color: var(--text-normal); font-weight: 600; }
+.tempo-ltl-week-strip { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; padding: 6px 0 2px; }
+.tempo-root button.tempo-ltl-week { display: flex; flex: 1 0 38px; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; height: 64px; padding: 3px 0; border: 0; border-radius: 6px; background: none; box-shadow: none; color: var(--text-muted); font-size: 10.5px; line-height: 13px; cursor: pointer; }
+.tempo-ltl-week-bar { width: 62%; max-width: 40px; border-radius: 3px 3px 1px 1px; background: var(--tempo-ui-accent, var(--interactive-accent)); opacity: 0.6; }
+.tempo-root button.tempo-ltl-week:disabled { cursor: default; color: var(--text-faint); }
+.tempo-ltl-week:disabled .tempo-ltl-week-bar { background: var(--tempo-ui-border); opacity: 1; }
+.tempo-root button.tempo-ltl-week:enabled:hover, .tempo-root button.tempo-ltl-week[aria-expanded="true"] { color: var(--text-normal); background: var(--tempo-ui-hover); }
+.tempo-ltl-week:enabled:hover .tempo-ltl-week-bar, .tempo-ltl-week[aria-expanded="true"] .tempo-ltl-week-bar { opacity: 1; }
+.tempo-ltl-week-detail { margin-top: 6px; padding-top: 8px; border-top: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
+.tempo-ltl-week-list { max-height: min(30vh, 240px); overflow-y: auto; margin-top: 6px; scrollbar-width: thin; }
+.tempo-ltl-week-day { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+.tempo-ltl-week-day time { padding-top: 6px; }
+.tempo-root button.tempo-ltl-week-task { display: flex; align-items: center; gap: 6px; width: 100%; height: auto; min-height: 26px; padding: 3px 6px; border: 0; border-radius: 6px; background: none; box-shadow: none; color: var(--text-normal); font-size: 12px; text-align: left; cursor: pointer; }
+.tempo-root button.tempo-ltl-week-task:hover { background: var(--tempo-ui-hover); }
+/* Navigation above the board. */
+.tempo-ltl-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
+.tempo-ltl-range { color: var(--text-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; margin-right: auto; }
+.tempo-ltl-months { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.tempo-root button.tempo-ltl-nav-button { height: 26px; padding: 0 9px; border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); border-radius: 7px; background: var(--tempo-ui-surface, var(--background-primary)); box-shadow: none; color: var(--text-normal); font-size: 11.5px; white-space: nowrap; cursor: pointer; }
+.tempo-root button.tempo-ltl-month { height: 22px; padding: 0 7px; border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); border-radius: 999px; background: transparent; box-shadow: none; color: var(--text-muted); font-size: 11px; white-space: nowrap; cursor: pointer; }
+.tempo-root button.tempo-ltl-nav-button:hover, .tempo-root button.tempo-ltl-month:hover { background: var(--tempo-ui-hover); color: var(--text-normal); }
+.is-phone .tempo-root button.tempo-ltl-week-task { min-height: 40px; }
 /* Narrow Review: the timeline drops its own frame so the cards get the width. */
 @container tempo-review (max-width: 560px) {
   .tempo-review-panel.tempo-ltl { padding: 4px 0 0; border: 0; background: transparent; box-shadow: none; }

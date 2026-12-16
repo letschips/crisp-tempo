@@ -1095,6 +1095,38 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   font-variant-numeric: tabular-nums;
 }
 
+.tempo-focus-total.is-over {
+  color: var(--color-orange);
+}
+
+.tempo-focus-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+}
+
+.tempo-focus-bar-fill,
+.tempo-focus-bar-over {
+  flex: none;
+  height: 100%;
+}
+
+.tempo-focus-bar-fill {
+  background: var(--interactive-accent);
+}
+
+.tempo-focus-bar.is-over .tempo-focus-bar-fill {
+  border-radius: 0 2px 2px 0;
+}
+
+.tempo-focus-bar-over {
+  background: var(--color-orange);
+  border-radius: 2px 0 0 2px;
+}
+
 .tempo-focus-row {
   display: flex;
   align-items: center;

@@ -2371,9 +2371,11 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-root .tempo-task-row[role="checkbox"] :is(.tempo-label-chip, .tempo-linear-link) { pointer-events: none; }
 .tempo-root .tempo-task-row[aria-disabled="true"] { opacity: .5; }
 
-.tempo-root button.tempo-important[aria-pressed="true"] {
+/* 次要按钮的底色规则写在后面且带 !important，这里要更高的优先级，悬停时也保持按下态。 */
+.tempo-root button.tempo-card-header-btn.tempo-important[aria-pressed="true"],
+.tempo-root button.tempo-card-header-btn.tempo-important[aria-pressed="true"]:not(:disabled):hover {
   color: var(--text-on-accent) !important;
-  background: var(--interactive-accent) !important;
+  background-color: var(--interactive-accent) !important;
 }
 .tempo-root .tempo-important-hidden {
   font-size: var(--font-ui-smaller);

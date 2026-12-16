@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.55.2] - 2026-12-16
+
+### Fixed
+
+- 「只看重点」按下后按钮显示强调色，文字不再和底色混在一起看不见；鼠标悬停时也保持按下态。
+
 ## [0.55.1] - 2026-12-16
 
 ### Fixed

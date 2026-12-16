@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.54.1] - 2026-12-16
+
+### Fixed
+
+- 标签脉络的任务卡片在电脑上加宽，标题不再只显示一半；同一时段放不下的任务收进「+N」，点开查看。
+
 ## [0.54.0] - 2026-12-16
 
 ### Added

@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.45.3] - 2026-12-16
+
+### Fixed
+
+- 移到「接下来」且没有以后的开始日期时，一并清除开始时间和提醒，避免之后设开始日期时旧提醒自动恢复。
+
 ## [0.45.2] - 2026-12-16
 
 ### Fixed

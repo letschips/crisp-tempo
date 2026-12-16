@@ -1080,6 +1080,65 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   min-width: 0;
 }
 
+.tempo-repeat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tempo-repeat-row > select,
+.tempo-repeat-row > input {
+  flex: 1 1 96px;
+  min-width: 0;
+}
+
+.tempo-repeat-row > .tempo-repeat-interval {
+  flex: 0 0 64px;
+  width: 64px;
+}
+
+.tempo-repeat-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* Themes style every <button>; the toggles need !important to keep their own look. */
+.tempo-repeat-weekdays button {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px !important;
+  border: 1px solid var(--tempo-ui-border) !important;
+  background: var(--tempo-ui-surface) !important;
+  color: var(--text-muted) !important;
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tempo-repeat-weekdays button:hover {
+  color: var(--text-normal) !important;
+  background: var(--background-modifier-hover) !important;
+}
+
+.tempo-repeat-weekdays button.is-active {
+  background: var(--tempo-ui-accent) !important;
+  border-color: var(--tempo-ui-accent) !important;
+  color: var(--text-on-accent, #fff) !important;
+  font-weight: 600;
+}
+
+.tempo-repeat-weekdays button:focus-visible {
+  outline: 2px solid var(--tempo-ui-accent);
+  outline-offset: 1px;
+}
+
 .tempo-repeat-actions {
   display: flex;
   flex-wrap: wrap;

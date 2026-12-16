@@ -5820,3 +5820,9 @@ body.theme-dark .tempo-root {
 }
 .tempo-root .tempo-ltl-cluster button.tempo-ltl-cluster-item { width: 100%; border-color: transparent; background: transparent; }
 .tempo-ltl-cluster-date { margin-left: auto; flex-shrink: 0; color: var(--text-faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+/* Narrow Review: the timeline drops its own frame so the cards get the width. */
+@container tempo-review (max-width: 560px) {
+  .tempo-review-panel.tempo-ltl { padding: 4px 0 0; border: 0; background: transparent; box-shadow: none; }
+  .tempo-root button.tempo-ltl-card-btn { gap: 5px; padding: 0 7px; }
+  .tempo-ltl-legend-item { font-size: 11px; }
+}

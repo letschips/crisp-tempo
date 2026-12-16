@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.49.1] - 2026-12-16
+
+### Fixed
+
+- 手机上「标签脉络」的卡片更宽：泳道和日期轴收窄，标签图例只显示数量。
+
 ## [0.49.0] - 2026-12-16
 
 ### Added

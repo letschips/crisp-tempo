@@ -5815,6 +5815,7 @@ body.theme-dark .tempo-root {
 .tempo-ltl-card-dots { display: inline-flex; gap: 2px; flex-shrink: 0; }
 .tempo-ltl-card-dots > i { width: 6px; height: 6px; border-radius: 50%; }
 .tempo-ltl-card-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-root button.tempo-ltl-card-btn.tempo-ltl-measure { position: absolute; top: 0; left: 0; max-width: none; visibility: hidden; pointer-events: none; }
 .tempo-ltl-card-more { flex-shrink: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .tempo-ltl-cluster {
   position: absolute;
@@ -5893,6 +5894,26 @@ body.theme-dark .tempo-root {
 .tempo-root button.tempo-ltl-month { height: 22px; padding: 0 7px; border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); border-radius: 999px; background: transparent; box-shadow: none; color: var(--text-muted); font-size: 11px; white-space: nowrap; cursor: pointer; }
 .tempo-root button.tempo-ltl-nav-button:hover, .tempo-root button.tempo-ltl-month:hover { background: var(--tempo-ui-hover); color: var(--text-normal); }
 .is-phone .tempo-root button.tempo-ltl-week-task { min-height: 40px; }
+/* Label picker: up to eight lanes, chosen by hand or automatically by completions. */
+.tempo-ltl .tempo-review-heading { flex-wrap: wrap; gap: 6px 10px; }
+.tempo-ltl .tempo-review-heading-left { flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.tempo-ltl-heading-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.tempo-root button.tempo-ltl-pick-toggle { height: 26px; padding: 0 9px; border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); border-radius: 7px; background: transparent; box-shadow: none; color: var(--text-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.tempo-root button.tempo-ltl-pick-toggle:hover, .tempo-root button.tempo-ltl-pick-toggle[aria-expanded="true"] { background: var(--tempo-ui-hover); color: var(--text-normal); }
+.tempo-root button.tempo-ltl-hidden-note { height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; color: var(--text-faint); font-size: 11px; text-decoration: underline; text-decoration-color: var(--tempo-ui-border); text-underline-offset: 2px; cursor: pointer; }
+.tempo-root button.tempo-ltl-hidden-note:hover { color: var(--text-normal); }
+.tempo-ltl-picker { display: grid; gap: 8px; margin: 10px 0 4px; padding: 10px; border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); border-radius: 10px; background: var(--tempo-ui-surface, var(--background-primary)); }
+.tempo-ltl-picker-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tempo-root .tempo-ltl-picker-head input[type="search"] { flex: 0 1 200px; min-width: 0; height: 26px; padding: 0 8px; font-size: 12px; }
+.tempo-ltl-picker-note { flex: 1 1 auto; min-width: 0; color: var(--text-muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-ltl-picker-tags { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; overflow-y: auto; }
+.tempo-root button.tempo-ltl-pick { --tempo-ltl-color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; height: 26px; max-width: 100%; padding: 0 9px; border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); border-radius: 999px; background: transparent; box-shadow: none; color: var(--text-muted); font-size: 11.5px; white-space: nowrap; cursor: pointer; }
+.tempo-root button.tempo-ltl-pick > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.tempo-root button.tempo-ltl-pick:hover { background: var(--tempo-ui-hover); color: var(--text-normal); }
+.tempo-root button.tempo-ltl-pick[aria-pressed="true"] { border-color: color-mix(in srgb, var(--tempo-ltl-color) 55%, transparent); background: color-mix(in srgb, var(--tempo-ltl-color) 14%, transparent); color: var(--text-normal); }
+.tempo-ltl-pick-count { color: var(--text-faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.tempo-ltl-picker-hint { color: var(--text-warning, var(--text-muted)); font-size: 11px; }
+.is-phone .tempo-root button.tempo-ltl-pick, .is-phone .tempo-root button.tempo-ltl-pick-toggle { height: 32px; }
 /* Narrow Review: the timeline drops its own frame so the cards get the width. */
 @container tempo-review (max-width: 560px) {
   .tempo-review-panel.tempo-ltl { padding: 4px 0 0; border: 0; background: transparent; box-shadow: none; }

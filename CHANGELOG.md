@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.45.1] - 2026-12-16
+
+### Fixed
+
+- 用方向键选中屏幕外的任务时，列表会自动滚动到这一行。
+
 ## [0.45.0] - 2026-12-16
 
 ### Added

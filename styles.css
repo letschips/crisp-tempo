@@ -661,6 +661,138 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   opacity: 0.55;
 }
 
+/* Today wraps each row in a group so its subtasks can open under it. The divider then follows
+   the group, not the row: hidden for the last group, and drawn under the subtasks when open. */
+.tempo-row-group > .tempo-task-row::after {
+  display: block;
+}
+
+.tempo-row-group > .tempo-task-row:hover::after,
+.tempo-row-group > .tempo-task-row.is-selected::after,
+.tempo-row-group:last-child > .tempo-task-row::after,
+.tempo-row-group.is-expanded > .tempo-task-row::after {
+  display: none;
+}
+
+.tempo-subtask-badge.is-toggle {
+  gap: 3px;
+  height: auto;
+  margin: 0;
+  padding: 1px 5px !important;
+  font-family: inherit;
+  font-size: 10px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.tempo-subtask-badge.is-toggle:hover,
+.tempo-subtask-badge.is-toggle.is-expanded {
+  color: var(--text-normal);
+  background-color: color-mix(in srgb, var(--text-normal) 10%, transparent);
+}
+
+.tempo-subtask-badge.is-toggle:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+.tempo-subtask-chevron {
+  flex: none;
+  transition: transform 0.12s ease;
+}
+
+.tempo-subtask-badge.is-expanded .tempo-subtask-chevron {
+  transform: rotate(90deg);
+}
+
+/* The tree hangs from the parent's status mark, whose centre is 19px in (10px padding + 9px). */
+.tempo-row-subtree {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.tempo-row-group.is-expanded:not(:last-child) > .tempo-row-subtree::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--tempo-ui-border) 60%, transparent);
+  pointer-events: none;
+}
+
+.tempo-row-subtask {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px 0 32px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--text-normal);
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.tempo-row-subtask:hover {
+  background-color: color-mix(in srgb, var(--text-normal) 6%, transparent);
+}
+
+.tempo-row-subtask.is-selected {
+  background-color: color-mix(in srgb, var(--tempo-ui-accent) 14%, transparent);
+}
+
+.tempo-row-subtask:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.tempo-row-subtask::before,
+.tempo-row-subtask:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 18.5px;
+  top: 0;
+  border-left: 1px solid var(--background-modifier-border);
+  pointer-events: none;
+}
+
+.tempo-row-subtask::before {
+  width: 10px;
+  height: 50%;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom-left-radius: 6px;
+}
+
+/* The first elbow reaches up to the parent's mark, past the row's lower padding. */
+.tempo-row-subtask:first-child::before {
+  top: -10px;
+  height: calc(50% + 10px);
+}
+
+.tempo-row-subtask:not(:last-child)::after {
+  bottom: 0;
+}
+
+.tempo-row-subtask .tempo-status-btn {
+  color: var(--text-muted);
+}
+
+.tempo-row-subtask-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tempo-row-subtask.is-done .tempo-row-subtask-title {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+
 .tempo-task-row.is-done .tempo-task-title {
   text-decoration: line-through;
   color: var(--text-muted);
@@ -2820,6 +2952,11 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 @media (max-width: 820px) {
   .tempo-task-row { height: 48px !important; }
   .tempo-status-btn { min-width: 34px; min-height: 34px; }
+  /* Rows are 48px with a 34px mark 8px in: hang the subtask line from its centre. */
+  .tempo-row-subtask { height: 40px; padding-left: 40px; font-size: 14px; }
+  .tempo-row-subtask::before,
+  .tempo-row-subtask:not(:last-child)::after { left: 24.5px; }
+  .tempo-row-subtask:first-child::before { top: -7px; height: calc(50% + 7px); }
   .tempo-datepicker-day { width: 30px; height: 32px; }
   .tempo-datepicker-nav-btn { width: 32px; height: 32px; }
   .tempo-window-close-btn { width: 34px; height: 34px; }

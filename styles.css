@@ -3112,9 +3112,9 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 
 /* --- Crisp Tempo Setting Tab & About Card --- */
 /* Ensure consistent sans-serif interface typography across all inputs & placeholders */
-.vertical-tab-content .setting-item-control input[type="text"],
-.vertical-tab-content .setting-item-control input[type="password"],
-.vertical-tab-content .setting-item-control textarea,
+.vertical-tab-content:has(> .crisp-tempo-about) .setting-item-control input[type="text"],
+.vertical-tab-content:has(> .crisp-tempo-about) .setting-item-control input[type="password"],
+.vertical-tab-content:has(> .crisp-tempo-about) .setting-item-control textarea,
 .tempo-settings-item input,
 .tempo-settings-item textarea,
 .tempo-window-input-title,
@@ -3125,8 +3125,8 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   font-family: var(--font-interface, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif) !important;
 }
 
-.vertical-tab-content .setting-item-control input::placeholder,
-.vertical-tab-content .setting-item-control textarea::placeholder,
+.vertical-tab-content:has(> .crisp-tempo-about) .setting-item-control input::placeholder,
+.vertical-tab-content:has(> .crisp-tempo-about) .setting-item-control textarea::placeholder,
 .tempo-settings-item input::placeholder,
 .tempo-settings-item textarea::placeholder,
 .tempo-window-input-title::placeholder,

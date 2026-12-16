@@ -2,6 +2,10 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.39.1] - 2026-12-16
+
+- 来源是 Pulse 速记时，点击直接在速记面板打开这一条；未安装或停用 Pulse 时仍打开速记所在笔记。
+
 ## [0.39.0] - 2026-12-16
 
 - **关联**：任务详情里的来源、Linear 和成果合为一组，按来源 → Linear → 成果排列；填好成果后组标记显示 ✓。

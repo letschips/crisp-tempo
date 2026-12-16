@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.55.1] - 2026-12-16
+
+### Fixed
+
+- 开着「只看重点」时，列表标题旁显示「已隐藏 n 项非重点」，不再误以为任务没有出现。
+
 ## [0.55.0] - 2026-12-16
 
 ### Added

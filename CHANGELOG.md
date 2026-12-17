@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.55.3] - 2026-12-17
+
+### Improved
+
+- 加快 macOS 上 Apple 提醒事项和日历时间块的匹配，减少大量事项同步时的重复查找。原有的去重、跨设备匹配和删除确认规则保持不变。
+
 ## [0.55.2] - 2026-12-16
 
 ### Fixed

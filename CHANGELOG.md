@@ -2,6 +2,13 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.58.2] - 2026-12-18
+
+### Changed
+
+- 设置移到侧栏左下角，只留齿轮图标；侧栏隐藏时仍在顶部。
+- 顶部「新建任务」改用主题强调色。
+
 ## [0.58.1] - 2026-12-18
 
 ### Changed

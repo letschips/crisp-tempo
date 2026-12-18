@@ -6102,3 +6102,64 @@ body.theme-dark .tempo-root {
 }
 .is-mobile .tempo-pane-resizer,
 .is-phone .tempo-pane-resizer { display: none !important; }
+
+/* Settings gear (0.58.2): icon only at the foot of the sidebar. The header copy shows only where the
+   sidebar is hidden (narrow panes, phones). */
+.tempo-root .tempo-header-actions button.tempo-settings-entry { display: none !important; }
+@container tempo-pane (max-width: 900px) {
+  .tempo-root .tempo-header-actions button.tempo-settings-entry { display: inline-flex !important; }
+}
+@media (max-width: 820px) {
+  .tempo-root .tempo-header-actions button.tempo-settings-entry { display: inline-flex !important; }
+}
+.is-mobile .tempo-root .tempo-header-actions button.tempo-settings-entry,
+.is-phone .tempo-root .tempo-header-actions button.tempo-settings-entry { display: inline-flex !important; }
+
+.tempo-sidebar-foot {
+  margin-top: auto;
+  padding: 12px 2px 0;
+  display: flex;
+}
+
+.tempo-root .tempo-sidebar-foot button.tempo-settings-entry {
+  all: unset;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: color var(--tempo-dur-hover, .15s) ease;
+}
+
+.tempo-root .tempo-sidebar-foot button.tempo-settings-entry svg {
+  transition: transform 360ms cubic-bezier(.2, .8, .3, 1);
+}
+
+@media (hover: hover) {
+  .tempo-root .tempo-sidebar-foot button.tempo-settings-entry:hover { color: var(--text-normal); }
+  .tempo-root .tempo-sidebar-foot button.tempo-settings-entry:hover svg { transform: rotate(45deg); }
+}
+
+.tempo-root .tempo-sidebar-foot button.tempo-settings-entry:focus-visible {
+  outline: 2px solid var(--tempo-ui-accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tempo-root .tempo-sidebar-foot button.tempo-settings-entry svg { transition: none; transform: none; }
+}
+
+/* New task (0.58.2): painted in the theme accent instead of ink. */
+.tempo-root .tempo-header-actions button.tempo-btn-primary {
+  background-color: var(--tempo-ui-accent) !important;
+  color: var(--text-on-accent, #fff) !important;
+}
+@media (hover: hover) {
+  .tempo-root .tempo-header-actions button.tempo-btn-primary:not(:disabled):hover {
+    background-color: var(--interactive-accent-hover, color-mix(in srgb, var(--tempo-ui-accent) 86%, var(--text-normal))) !important;
+  }
+}

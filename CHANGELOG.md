@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.58.0] - 2026-12-18
+
+### Added
+
+- 完成任务时，一颗种子从勾选框飞进顶部当天的菜地，落地后再发芽；撤销时种子飞回列表。
+
 ## [0.57.1] - 2026-12-18
 
 ### Fixed

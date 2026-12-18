@@ -232,6 +232,16 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   outline-offset: -2px;
 }
 
+.tempo-garden-plant.is-awaiting { opacity: 0; }
+.tempo-garden-flight {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: var(--layer-tooltip, 70);
+}
 .tempo-garden-plant.is-growing {
   transform-box: fill-box;
   transform-origin: 50% 100%;

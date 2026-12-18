@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.59.1] - 2026-12-18
+
+### Fixed
+
+- 「新建任务」的种子袋图标偏下，现与文字对齐。
+
 ## [0.59.0] - 2026-12-18
 
 ### Added

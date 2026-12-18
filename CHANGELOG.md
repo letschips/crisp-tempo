@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.56.1] - 2026-12-18
+
+### Changed
+
+- 大屏上最宽可到 1480px，侧栏最多拖到 420px、任务详情最多 720px。
+
 ## [0.56.0] - 2026-12-18
 
 ### Added

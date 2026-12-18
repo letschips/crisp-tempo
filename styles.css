@@ -399,7 +399,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 
 /* 1. Left Sidebar Card */
 .tempo-sidebar-card {
-  width: 220px;
+  width: var(--tempo-sidebar-width, 220px);
   background: var(--tempo-card-bg) !important;
   border: 1px solid var(--tempo-ui-border) !important;
   border-radius: 16px !important;
@@ -992,7 +992,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 
 /* 3. Right Inspector Card */
 .tempo-inspector-card {
-  width: 320px;
+  width: var(--tempo-inspector-width, 320px);
   background: var(--tempo-card-bg) !important;
   border: 1px solid var(--tempo-ui-border) !important;
   border-radius: 16px !important;
@@ -5944,3 +5944,63 @@ body.theme-dark .tempo-root {
 }
 .tempo-root button.tempo-label-pill.is-editable:hover { color: var(--tempo-ui-accent); }
 .tempo-label-modal-note { margin: 10px 0 0; color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; }
+
+/* Inspector close: a square the height of the list header buttons. */
+.tempo-root button.tempo-action-btn.tempo-inspector-close {
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  justify-content: center;
+  flex-shrink: 0;
+}
+@media (max-width: 820px) {
+  .tempo-root button.tempo-action-btn.tempo-inspector-close { width: 34px; height: 34px; min-height: 34px; }
+}
+
+/* Column resize handles: they fill the 16px gap between cards without moving them. */
+.tempo-pane-resizer {
+  flex: 0 0 16px;
+  margin: 0 -16px;
+  align-self: stretch;
+  position: relative;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.tempo-pane-resizer::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 36px;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  background: var(--text-faint);
+  opacity: 0;
+  transition: opacity var(--tempo-dur-hover, 0.12s) ease, background-color var(--tempo-dur-hover, 0.12s) ease;
+}
+.tempo-pane-resizer:hover::after { opacity: 0.45; }
+.tempo-pane-resizer:focus-visible::after,
+.tempo-root.is-resizing-panes .tempo-pane-resizer:active::after {
+  opacity: 1;
+  background: var(--tempo-ui-accent);
+}
+.tempo-root.is-resizing-panes,
+.tempo-root.is-resizing-panes * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+@container tempo-pane (max-width: 900px) {
+  .tempo-pane-resizer.is-sidebar { display: none; }
+}
+@container tempo-pane (max-width: 680px) {
+  .tempo-pane-resizer { display: none; }
+}
+@media (max-width: 820px) {
+  .tempo-pane-resizer { display: none; }
+}
+.is-mobile .tempo-pane-resizer,
+.is-phone .tempo-pane-resizer { display: none !important; }

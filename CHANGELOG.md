@@ -2,6 +2,13 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.58.1] - 2026-12-18
+
+### Changed
+
+- 顶部菜园的悬停改为手绘：铅笔圈出那块地、木牌和植物轻轻一晃，挂出一张纸条写着日期和完成、待做、逾期数。
+- 正在查看的那天改为铅笔圈住木牌。
+
 ## [0.58.0] - 2026-12-18
 
 ### Added

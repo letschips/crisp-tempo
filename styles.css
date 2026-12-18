@@ -203,6 +203,8 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-garden button.tempo-garden-plot,
 .tempo-garden button.tempo-garden-bag-btn {
   all: unset;
+  /* The garden draws its own hover (pencil ridge, paper tag); the label is for screen readers. */
+  --no-tooltip: true;
   box-sizing: border-box;
   position: absolute;
   top: 10px;
@@ -217,13 +219,39 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   top: 60px;
 }
 
-.tempo-garden button.tempo-garden-plot:hover,
-.tempo-garden button.tempo-garden-bag-btn:hover {
-  background: var(--tempo-ui-hover);
+.tempo-garden-ridge path {
+  stroke-dasharray: 1;
+  animation: tempo-garden-draw 320ms ease-out both;
 }
 
-.tempo-garden button.tempo-garden-plot[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tempo-ui-accent) 45%, transparent);
+.tempo-garden-ridge path + path { animation-delay: 90ms; }
+
+.tempo-garden-bed.is-hot .tempo-garden-sign,
+.tempo-garden-bag.is-hot {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tempo-garden-wiggle 560ms ease-out;
+}
+
+.tempo-garden-bed.is-hot .tempo-garden-plant:not(.is-growing):not(.is-awaiting) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tempo-garden-sway 720ms ease-in-out;
+}
+
+.tempo-garden-tag { animation: tempo-garden-fade 140ms ease-out both; }
+.tempo-garden-art .tempo-garden-tag text { font-size: 10px; font-variant-numeric: tabular-nums; }
+.tempo-garden-art .tempo-garden-tag text.tempo-garden-tag-date { font-size: 10.5px; font-weight: 600; fill: var(--text-normal); }
+
+@keyframes tempo-garden-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tempo-garden-wiggle {
+  30% { transform: rotate(-4deg); }
+  60% { transform: rotate(2.5deg); }
+  85% { transform: rotate(-1deg); }
+}
+@keyframes tempo-garden-sway {
+  35% { transform: rotate(3deg); }
+  70% { transform: rotate(-2deg); }
 }
 
 .tempo-garden button.tempo-garden-plot:focus-visible,

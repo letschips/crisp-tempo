@@ -2,6 +2,16 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.60.2] - 2026-12-18
+
+### Fixed
+
+- 完成任务多时彩虹与树苗重叠：彩虹现在浮在植物上方。
+
+### Changed
+
+- 彩虹改为手绘铅笔描边加蜡笔涂色。
+
 ## [0.60.1] - 2026-12-18
 
 ### Changed

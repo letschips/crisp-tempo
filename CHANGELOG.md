@@ -2,6 +2,13 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.59.0] - 2026-12-18
+
+### Added
+
+- 「新建任务」按钮改为手绘种子袋：悬停时袋子一晃、种子跳出袋口。
+- 新建任务后，一粒种子从按钮飞进菜园：进收集箱的落进种子袋，排在今天的落进今天那块地。
+
 ## [0.58.2] - 2026-12-18
 
 ### Changed

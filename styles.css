@@ -6163,3 +6163,31 @@ body.theme-dark .tempo-root {
     background-color: var(--interactive-accent-hover, color-mix(in srgb, var(--tempo-ui-accent) 86%, var(--text-normal))) !important;
   }
 }
+
+/* New Task as a seed bag (0.59.0): on hover the bag shakes once and the seed hops out of its mouth.
+   Transforms on SVG children only, the way the garden moves, so nothing gets a layer of its own. */
+.tempo-sow-icon { overflow: visible; flex-shrink: 0; }
+.tempo-sow-icon .tempo-sow-bag,
+.tempo-sow-icon .tempo-sow-seed {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (hover: hover) {
+  .tempo-root button.tempo-sow-btn:hover .tempo-sow-bag { animation: tempo-sow-shake 520ms ease-in-out; }
+  .tempo-root button.tempo-sow-btn:hover .tempo-sow-seed { animation: tempo-sow-hop 640ms cubic-bezier(.3, .7, .4, 1); }
+}
+.tempo-root button.tempo-sow-btn:active .tempo-sow-bag { transform: scale(1.08, .9); }
+@keyframes tempo-sow-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  60% { transform: rotate(7deg); }
+}
+@keyframes tempo-sow-hop {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  45% { transform: translate(1px, -4.5px) rotate(40deg); }
+  75% { transform: translate(0, .6px) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tempo-root button.tempo-sow-btn .tempo-sow-bag,
+  .tempo-root button.tempo-sow-btn .tempo-sow-seed { animation: none !important; transform: none !important; }
+}

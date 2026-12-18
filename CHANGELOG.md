@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.60.0] - 2026-12-18
+
+### Added
+
+- 小菜园上方的晾衣绳：今天的重点任务（高优先级、紧急）挂成纸条，最多三张，点纸条打开任务；完成后纸条被吹走，化作种子落进今天的地里。
+
 ## [0.59.1] - 2026-12-18
 
 ### Fixed

@@ -243,6 +243,33 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-garden-art .tempo-garden-tag text { font-size: 10px; font-variant-numeric: tabular-nums; }
 .tempo-garden-art .tempo-garden-tag text.tempo-garden-tag-date { font-size: 10.5px; font-weight: 600; fill: var(--text-normal); }
 
+/* Clothesline: today's important tasks hung across the sky. Still unless something happens. */
+.tempo-garden button.tempo-garden-pin {
+  all: unset;
+  --no-tooltip: true;
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tempo-garden button.tempo-garden-pin:focus-visible { outline: 2px solid var(--text-normal); outline-offset: 1px; }
+.tempo-garden-art .tempo-garden-wash text { fill: var(--text-normal); }
+.tempo-garden-wash.is-hot {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: tempo-garden-wiggle 560ms ease-out;
+}
+.tempo-garden-wash.is-blowing {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: tempo-garden-blow 560ms ease-in forwards;
+}
+@keyframes tempo-garden-blow {
+  25% { transform: rotate(-9deg); }
+  to { transform: translate(30px, -12px) rotate(38deg); opacity: 0; }
+}
+
 @keyframes tempo-garden-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes tempo-garden-wiggle {
   30% { transform: rotate(-4deg); }

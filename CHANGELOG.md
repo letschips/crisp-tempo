@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.60.1] - 2026-12-18
+
+### Changed
+
+- 今天清空后的彩虹重新绘制：红黄蓝三色彩带，两端落在小云里，深色模式下更清楚。
+
 ## [0.60.0] - 2026-12-18
 
 ### Added

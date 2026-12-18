@@ -320,13 +320,17 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   to { transform: none; }
 }
 
-.tempo-garden-rainbow.is-drawing path {
+.tempo-garden-rainbow-bands { opacity: 0.6; }
+.theme-dark .tempo-garden-rainbow-bands { opacity: 0.85; }
+
+.tempo-garden-rainbow.is-drawing .tempo-garden-rainbow-bands path {
   stroke-dasharray: 1;
   animation: tempo-garden-draw 1400ms ease-out both;
 }
 
-.tempo-garden-rainbow.is-drawing path:nth-child(2) { animation-delay: 150ms; }
-.tempo-garden-rainbow.is-drawing path:nth-child(3) { animation-delay: 300ms; }
+.tempo-garden-rainbow.is-drawing .tempo-garden-rainbow-bands path:nth-child(2) { animation-delay: 120ms; }
+.tempo-garden-rainbow.is-drawing .tempo-garden-rainbow-bands path:nth-child(3) { animation-delay: 240ms; }
+.tempo-garden-rainbow.is-drawing > path { animation: tempo-garden-fade 400ms ease-out both; }
 
 @keyframes tempo-garden-draw {
   from { stroke-dashoffset: 1; }

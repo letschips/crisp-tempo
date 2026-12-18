@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.57.1] - 2026-12-18
+
+### Fixed
+
+- 设置、日历、新建、撤销等线条图标恢复应有的线宽和圆角端点；手绘图标的镂空按原设计显示。
+
 ## [0.57.0] - 2026-12-18
 
 ### Added

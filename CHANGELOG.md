@@ -2,6 +2,16 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.57.0] - 2026-12-18
+
+### Added
+
+- 顶部换成一周小菜园：完成的任务长出嫩芽，彻底做完开花；逾期的会枯萎并引来乌鸦；专注时浇水，收集箱是种子袋。点某一天的菜地打开那天。
+
+### Changed
+
+- 去掉顶部的周日历条；标题改为「Tempo」。
+
 ## [0.56.1] - 2026-12-18
 
 ### Changed

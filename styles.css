@@ -164,66 +164,126 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   line-height: 1.5;
 }
 
-.tempo-week {
-  display: flex;
-  gap: clamp(2px, 0.6cqi, 8px);
-}
-
-.tempo-week button.tempo-week-day {
-  all: unset;
-  box-sizing: border-box;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 3px;
-  width: 42px;
-  height: 50px;
-  border-radius: 10px;
-  font-size: 14px;
-  line-height: 1.1;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-
-.tempo-week-day span {
-  font-size: 11px;
-  line-height: 15px;
-  color: color-mix(in srgb, var(--text-normal) 66%, transparent);
-}
-
-.tempo-week-day time {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+/* Week garden (0.57.0): one hand-drawn plot per day between the title and the actions. */
+.tempo-garden {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  height: 118px;
+  margin: 0 24px 0 32px;
   color: var(--text-muted);
 }
 
-.tempo-week-day:hover time {
+.tempo-garden-art {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tempo-garden-art text {
+  font-family: var(--font-interface);
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: currentColor;
+  stroke: none;
+}
+
+.tempo-garden-art text.is-today {
+  font-weight: 700;
+  fill: var(--tempo-ui-accent);
+}
+
+.tempo-garden-bag text {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tempo-garden button.tempo-garden-plot,
+.tempo-garden button.tempo-garden-bag-btn {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tempo-garden button.tempo-garden-bag-btn {
+  left: 0;
+  width: 42px;
+  top: 60px;
+}
+
+.tempo-garden button.tempo-garden-plot:hover,
+.tempo-garden button.tempo-garden-bag-btn:hover {
   background: var(--tempo-ui-hover);
-  color: var(--text-normal);
 }
 
-.tempo-week-day[aria-pressed="true"] time {
-  box-shadow: inset 0 0 0 1px var(--tempo-ui-accent);
-  color: var(--text-normal);
+.tempo-garden button.tempo-garden-plot[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tempo-ui-accent) 45%, transparent);
 }
 
-.tempo-week-day[aria-current="date"] time {
-  background: var(--tempo-ui-accent);
-  color: var(--text-on-accent);
-  font-weight: 600;
-}
-
-.tempo-week button.tempo-week-day:focus-visible {
+.tempo-garden button.tempo-garden-plot:focus-visible,
+.tempo-garden button.tempo-garden-bag-btn:focus-visible {
   outline: 2px solid var(--text-normal);
-  outline-offset: 2px;
+  outline-offset: -2px;
+}
+
+.tempo-garden-plant.is-growing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tempo-garden-grow 900ms cubic-bezier(.2, .8, .3, 1.15) both;
+}
+
+@keyframes tempo-garden-grow {
+  from { transform: scale(0.6, 0.05); opacity: 0.2; }
+  60% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+.tempo-garden-butterfly .is-arriving {
+  animation: tempo-garden-arrive 1600ms ease-out both;
+}
+
+@keyframes tempo-garden-arrive {
+  from { transform: translate(-46px, 34px) rotate(-18deg); opacity: 0; }
+  35% { opacity: 1; }
+  70% { transform: translate(6px, -6px) rotate(6deg); }
+  to { transform: none; }
+}
+
+.tempo-garden-rainbow.is-drawing path {
+  stroke-dasharray: 1;
+  animation: tempo-garden-draw 1400ms ease-out both;
+}
+
+.tempo-garden-rainbow.is-drawing path:nth-child(2) { animation-delay: 150ms; }
+.tempo-garden-rainbow.is-drawing path:nth-child(3) { animation-delay: 300ms; }
+
+@keyframes tempo-garden-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.tempo-garden-can.is-watering .tempo-garden-drop {
+  animation: tempo-garden-fall 1100ms ease-in infinite;
+}
+
+@keyframes tempo-garden-fall {
+  from { transform: translateY(-4px); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translateY(8px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tempo-garden-art * { animation: none !important; }
 }
 
 @container tempo-pane (max-width: 900px) {
-  .tempo-week { display: none; }
+  .tempo-garden { display: none; }
 }
 
 .tempo-title-group {

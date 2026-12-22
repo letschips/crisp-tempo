@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.68.1] - 2026-12-22
+
+### Changed
+
+- 日历「排程」左下角的日期按钮写明「今天」，今天已在画面里时自动隐藏。
+
 ## [0.68.0] - 2026-12-22
 
 ### Added

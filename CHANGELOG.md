@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.67.0] - 2026-12-22
+
+### Added
+
+- 日历「排程」的待排任务可以切换到收集箱和随时可做，直接把没定日期的任务排到时间轴。
+
 ## [0.66.0] - 2026-12-22
 
 ### Added

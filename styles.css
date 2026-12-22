@@ -5694,6 +5694,8 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   font-size: 12px;
   font-weight: 600;
 }
+.tempo-schedule-pools { flex-wrap: nowrap; width: fit-content; max-width: 100%; margin-bottom: 10px; }
+.tempo-root .tempo-schedule-pools button.tempo-action-btn { flex: 1 1 auto; width: auto; height: 26px; padding: 0 8px; font-size: 12px; white-space: nowrap; }
 .tempo-schedule-pending-list { display: flex; gap: 8px; margin: -3px; padding: 3px 3px 6px; overflow-x: auto; scrollbar-width: none; }
 .tempo-root button.tempo-schedule-pending-task {
   display: grid;
@@ -5930,6 +5932,7 @@ button .tempo-schedule-ring:hover { background: color-mix(in srgb, currentColor 
   .tempo-day-schedule { grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: minmax(320px, 1fr); }
   .tempo-day-schedule > :only-child { grid-column: 1 / -1; }
   .tempo-schedule-pending { padding: 14px; overflow-y: auto; border-bottom: 0; border-inline-end: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
+  .tempo-schedule-pools { width: auto; }
   .tempo-schedule-pending-list { flex-direction: column; overflow: visible; }
   .tempo-root button.tempo-schedule-pending-task { width: 100%; max-width: none; cursor: grab; }
   .tempo-root button.tempo-schedule-pending-task:active { cursor: grabbing; }

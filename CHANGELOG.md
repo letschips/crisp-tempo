@@ -2,6 +2,16 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.65.0] - 2026-12-22
+
+### Added
+
+- 在日历「排程」的时间轴上，可以直接拖动已排好的任务改时间，也能拖到另一天。与其他日程冲突时不会保存，改到系统日历后可撤销。
+
+### Fixed
+
+- 在 Mac 上排进日历的任务，现在在手机和 Windows 的时间轴上也会显示，并参与冲突检查。
+
 ## [0.64.0] - 2026-12-22
 
 ### Added

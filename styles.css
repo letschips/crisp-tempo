@@ -5725,6 +5725,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   border: 1.8px solid var(--tempo-block-color, var(--tempo-ui-accent));
   border-radius: 50%;
 }
+.tempo-schedule-hint button { margin-inline-start: 8px; }
 .tempo-schedule-hint { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; }
 .tempo-schedule-draft { margin-top: 10px; font-size: 12px; }
 .tempo-schedule-draft label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
@@ -5824,6 +5825,8 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-schedule-event.is-done .tempo-schedule-event-title { text-decoration: line-through; text-decoration-thickness: 1px; }
 .tempo-root button.tempo-schedule-event { cursor: pointer; }
 .tempo-root button.tempo-schedule-event:focus-visible { outline: 2px solid var(--tempo-block-color, var(--tempo-ui-accent)); outline-offset: 1px; }
+.tempo-root button.tempo-schedule-event.is-movable { cursor: grab; }
+.tempo-root button.tempo-schedule-event.is-moving { cursor: grabbing; opacity: .4; }
 /* While a task is being placed, a press goes to the time under a block, which then names the conflict. */
 .is-placing .tempo-schedule-event { pointer-events: none; }
 .tempo-root .tempo-schedule-event.is-draft { z-index: 2; box-shadow: 0 0 0 2px var(--tempo-block-color, var(--tempo-ui-accent)), 0 6px 16px rgb(0 0 0 / .16); }

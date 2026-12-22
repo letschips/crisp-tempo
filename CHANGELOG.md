@@ -2,6 +2,17 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.63.3] - 2026-12-22
+
+### Fixed
+
+- 待办任务前的圆圈颜色太浅，几乎看不见。现在浅色和深色下都能看清。
+
+### Changed
+
+- 切换选中任务时，只刷新前后两条任务，不再重绘整个列表。
+- 任务很多时，花园的更新更快。
+
 ## [0.63.2] - 2026-12-21
 
 ### Fixed

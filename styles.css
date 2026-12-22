@@ -5736,7 +5736,23 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-schedule-lengths { display: flex; flex-wrap: wrap; gap: 4px; }
 .tempo-root .tempo-schedule-lengths button.tempo-action-btn { width: auto; min-width: 30px; height: 26px; padding: 0 7px; font-variant-numeric: tabular-nums; }
 .tempo-schedule-preview { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.tempo-schedule-conflicts { flex-basis: 100%; margin: 0; padding: 0; color: var(--text-error); font-size: 12px; list-style: none; }
+.tempo-schedule-conflict {
+  position: absolute;
+  z-index: 4;
+  /* Leaves the start of the lane free: the way out of a conflict is often the next slot. */
+  inset-inline-end: 3px;
+  width: min(230px, 72%);
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--tempo-schedule-raised);
+  box-shadow: var(--tempo-shadow-button), 0 6px 20px rgb(0 0 0 / .16);
+  font-size: 12px;
+}
+.tempo-schedule-conflict strong { font-weight: 620; font-variant-numeric: tabular-nums; }
+.tempo-schedule-conflict ul { max-height: 80px; margin: 4px 0 8px; padding: 0; overflow-y: auto; color: var(--text-error); list-style: none; }
+.tempo-schedule-conflict li { overflow-wrap: anywhere; }
+.tempo-schedule-conflict > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.tempo-root .tempo-schedule-conflict button.tempo-action-btn { width: auto; height: 28px; padding: 0 10px; font-size: 12px; }
 
 .tempo-schedule-board { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .tempo-schedule-heads,
@@ -5752,7 +5768,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-schedule-all-day li { overflow: hidden; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
 
 .tempo-schedule-timeline { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
-.tempo-schedule-grid { position: relative; height: 1560px; margin: 10px 0 84px; }
+.tempo-schedule-grid { position: relative; height: 1560px; margin: 10px 0 14px; }
 .tempo-schedule-hour { position: absolute; inset-inline: 0; pointer-events: none; }
 .tempo-schedule-hour::after { content: ""; position: absolute; inset-inline: var(--tempo-schedule-gutter) 0; border-top: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
 .tempo-schedule-hour::before { content: ""; position: absolute; top: calc(1560px / 48); inset-inline: var(--tempo-schedule-gutter) 0; border-top: var(--tempo-hairline, 1px) dashed var(--tempo-ui-border); opacity: .6; }
@@ -5874,17 +5890,16 @@ button .tempo-schedule-ring:hover { background: color-mix(in srgb, currentColor 
 .tempo-root button.tempo-schedule-event.is-moving { cursor: grabbing; opacity: .4; }
 /* While a task is being placed, a press goes to the time under a block, which then names the conflict. */
 .is-placing .tempo-schedule-event { pointer-events: none; }
-.tempo-root .tempo-schedule-event.is-draft { z-index: 2; box-shadow: 0 0 0 2px var(--tempo-block-color, var(--tempo-ui-accent)), 0 6px 16px rgb(0 0 0 / .16); }
+.tempo-root .tempo-schedule-event.is-draft { z-index: 2; pointer-events: none; box-shadow: 0 0 0 2px var(--tempo-block-color, var(--tempo-ui-accent)), 0 6px 16px rgb(0 0 0 / .16); }
 .tempo-root .tempo-schedule-event.is-conflict { --tempo-block-color: var(--color-red, #e5484d) !important; }
 .tempo-schedule-now { position: absolute; z-index: 1; inset-inline: 0; height: 2px; background: var(--color-red, #e5484d); pointer-events: none; }
 .tempo-schedule-now::before { content: ""; position: absolute; top: -3px; inset-inline-start: -4px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
 
-.tempo-schedule-dock { position: absolute; z-index: 3; inset-inline: 8px 16px; bottom: 14px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
-.tempo-schedule-dock > * { pointer-events: auto; }
+.tempo-schedule-dock { display: flex; flex: none; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-top: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
 .tempo-root button.tempo-schedule-today,
 .tempo-schedule-filters {
   background: var(--tempo-schedule-raised);
-  box-shadow: var(--tempo-shadow-button), 0 4px 14px rgb(0 0 0 / .1);
+  box-shadow: var(--tempo-shadow-button);
 }
 .tempo-root button.tempo-schedule-today {
   display: flex;
@@ -5893,8 +5908,8 @@ button .tempo-schedule-ring:hover { background: color-mix(in srgb, currentColor 
   align-items: center;
   justify-content: center;
   gap: 0;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -5902,7 +5917,7 @@ button .tempo-schedule-ring:hover { background: color-mix(in srgb, currentColor 
   line-height: 1.1;
 }
 .tempo-schedule-today small { font-size: 10px; font-weight: 600; }
-.tempo-schedule-today span { font-size: 18px; font-weight: 680; }
+.tempo-schedule-today span { font-size: 16px; font-weight: 680; }
 .tempo-schedule-filters { display: flex; gap: 5px; min-width: 0; padding: 4px; border-radius: 99px; overflow-x: auto; scrollbar-width: none; }
 .tempo-root .tempo-schedule-filters button {
   display: flex;

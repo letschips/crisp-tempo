@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.71.1] - 2026-12-22
+
+### Changed
+
+- 任务的项目标签、项目页进度条、复盘和手机导航里的项目颜色，与侧栏、排程页统一为彩铅色。
+
 ## [0.71.0] - 2026-12-22
 
 ### Changed

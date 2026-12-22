@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.71.2] - 2026-12-22
+
+### Added
+
+- 行动概览接口增加任务的开始时间，Crisp Launchpad 的「今天」栏用它显示时刻。
+
 ## [0.71.1] - 2026-12-22
 
 ### Changed

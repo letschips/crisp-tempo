@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.63.4] - 2026-12-22
+
+### Fixed
+
+- 修复 Tempo 设置页的一条样式让整个 Obsidian 窗口反复重算样式的问题，界面更新更省力，外观不变。
+
 ## [0.63.3] - 2026-12-22
 
 ### Fixed

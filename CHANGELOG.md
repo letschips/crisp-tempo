@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.71.3] - 2026-12-22
+
+### Fixed
+
+- 今天排了时间、过点还没动手的任务，现在会标出「08:00 已过」。填了预计时长的，过了预计结束时间才提示；进行中、等待中和正在专注的任务不提示。
+
 ## [0.71.2] - 2026-12-22
 
 ### Added

@@ -5622,80 +5622,280 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   color: var(--text-normal);
 }
 
-.tempo-schedule-controls {
-  display: grid;
-  gap: 8px;
-  padding: 10px;
-  border: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
-  border-radius: 8px;
-}
+.tempo-calendar-header-actions { display: flex; align-items: center; gap: 10px; }
 
-.tempo-schedule-controls label {
+/* Schedule: the month folds into one week, and the timeline takes the rest of the card. */
+.tempo-calendar-body.is-scheduling {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 0 0;
+}
+.is-scheduling .tempo-calendar-month { flex: none; padding-inline: clamp(8px, 2cqi, 20px); }
+.is-scheduling .tempo-calendar-month-header { gap: 8px; margin-bottom: 6px; }
+.tempo-root button.tempo-calendar-month-toggle {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-width: 0;
-  color: var(--text-muted);
-  font-size: 12px;
+  gap: 8px;
+  height: auto;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: 28px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  cursor: pointer;
 }
-
-.tempo-schedule-controls select { flex: 1; min-width: 0; max-width: 100%; }
-.tempo-schedule-controls input { width: 70px; }
-.tempo-schedule-preview { font-size: 12px; font-variant-numeric: tabular-nums; }
-.tempo-schedule-conflicts { flex-basis: 100%; margin: 0; padding-inline-start: 20px; color: var(--text-error); font-size: 12px; }
-.tempo-schedule-all-day { display: flex; gap: 10px; padding: 10px 0; font-size: 12px; }
-.tempo-schedule-all-day > span { color: var(--text-muted); flex: none; }
-.tempo-schedule-all-day ul { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
-
-.tempo-schedule-timeline {
-  max-height: min(49vh, 410px);
-  margin-top: 8px;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
+.tempo-calendar-month-toggle small { color: var(--text-muted); font-size: 14px; font-weight: 450; letter-spacing: 0; }
+.tempo-calendar-month-toggle svg { transition: transform var(--tempo-dur-hover) var(--tempo-ease-out); }
+.tempo-calendar-month-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.is-scheduling .tempo-calendar-weekday { padding-block: 2px 4px; border-bottom: 0; }
+.tempo-root .is-scheduling button.tempo-calendar-day { height: 50px; font-size: 15px; }
+.is-scheduling .tempo-calendar-number { position: relative; width: 32px; height: 32px; }
+.tempo-calendar-day.is-in-range::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  height: 32px;
+  inset-inline: 0;
+  background: color-mix(in srgb, var(--text-normal) 10%, transparent);
 }
+.tempo-calendar-day.is-range-start::before { inset-inline-start: calc(50% - 16px); border-start-start-radius: 16px; border-end-start-radius: 16px; }
+.tempo-calendar-day.is-range-end::before { inset-inline-end: calc(50% - 16px); border-start-end-radius: 16px; border-end-end-radius: 16px; }
+.is-scheduling .tempo-calendar-day[aria-pressed="true"] .tempo-calendar-number { background: transparent; box-shadow: none; }
+.is-scheduling .tempo-calendar-day[aria-current="date"] .tempo-calendar-number { background: var(--text-normal); color: var(--background-primary); }
 
-.tempo-schedule-slot {
+.tempo-day-schedule {
+  --tempo-schedule-solid: var(--background-primary);
+  --tempo-schedule-raised: color-mix(in srgb, var(--text-normal) 2%, var(--background-primary));
+  --tempo-schedule-gutter: 48px;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  min-height: 32px;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(320px, 1fr);
+  min-height: 0;
   border-top: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
 }
+.theme-dark .tempo-day-schedule { --tempo-schedule-raised: color-mix(in srgb, var(--text-normal) 9%, var(--background-primary)); }
 
-.tempo-schedule-slot time {
-  padding: 6px 4px;
+.tempo-schedule-pending { min-width: 0; padding: 10px 14px; border-bottom: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
+.tempo-schedule-pending h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tempo-schedule-pending-list { display: flex; gap: 8px; margin: -3px; padding: 3px 3px 6px; overflow-x: auto; scrollbar-width: none; }
+.tempo-root button.tempo-schedule-pending-task {
+  display: grid;
+  flex: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: start;
+  align-items: center;
+  gap: 1px 9px;
+  max-width: 230px;
+  height: auto;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--tempo-schedule-raised);
+  box-shadow: var(--tempo-shadow-button);
+  color: var(--text-normal);
+  font-size: 13px;
+  text-align: start;
+  user-select: none;
+}
+.tempo-root button.tempo-schedule-pending-task[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tempo-block-color, var(--tempo-ui-accent)); }
+.tempo-schedule-pending-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-schedule-pending-task small { grid-column: 2; color: var(--text-muted); font-size: 11px; }
+.tempo-schedule-ring {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 1.8px solid var(--tempo-block-color, var(--tempo-ui-accent));
+  border-radius: 50%;
+}
+.tempo-schedule-hint { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; }
+.tempo-schedule-draft { margin-top: 10px; font-size: 12px; }
+.tempo-schedule-draft label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+.tempo-schedule-draft input { width: 70px; }
+.tempo-schedule-preview { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tempo-schedule-conflicts { flex-basis: 100%; margin: 0; padding: 0; color: var(--text-error); font-size: 12px; list-style: none; }
+
+.tempo-schedule-board { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tempo-schedule-heads,
+.tempo-schedule-grid {
+  display: grid;
+  grid-template-columns: var(--tempo-schedule-gutter) repeat(var(--tempo-schedule-days), minmax(0, 1fr));
+}
+.tempo-schedule-heads { border-bottom: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
+.tempo-schedule-head { min-width: 0; padding: 8px 6px; color: var(--text-muted); font-size: 13px; text-align: center; }
+.tempo-schedule-head:first-child { grid-column: 2; }
+.tempo-schedule-head.is-today { color: var(--text-normal); font-weight: 650; }
+.tempo-schedule-all-day { display: grid; gap: 3px; max-height: 66px; margin: 5px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.tempo-schedule-all-day li { overflow: hidden; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+
+.tempo-schedule-timeline { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.tempo-schedule-grid { position: relative; height: 1560px; margin: 10px 0 84px; }
+.tempo-schedule-hour { position: absolute; inset-inline: 0; pointer-events: none; }
+.tempo-schedule-hour::after { content: ""; position: absolute; inset-inline: var(--tempo-schedule-gutter) 0; border-top: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
+.tempo-schedule-hour span {
+  position: absolute;
+  top: -8px;
+  width: calc(var(--tempo-schedule-gutter) - 7px);
   color: var(--text-muted);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: end;
 }
-
-.tempo-schedule-lane { display: grid; align-content: start; gap: 3px; padding: 2px 4px; }
-.tempo-schedule-lane.is-busy { background: var(--tempo-control-bg); }
-.tempo-schedule-lane.is-selected { background: color-mix(in srgb, var(--tempo-ui-accent) 16%, transparent); }
-.tempo-root .tempo-schedule-slot-button { justify-content: flex-start; min-height: 27px; }
-
-.tempo-root .tempo-schedule-event {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 8px;
-  height: auto;
-  padding: 5px 7px;
+.tempo-schedule-lane { position: relative; min-width: 0; border-inline-start: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
+.tempo-schedule-lane:nth-child(25) { grid-column: 2; }
+.tempo-root button.tempo-schedule-slot {
+  position: absolute;
+  inset-inline: 0;
+  height: calc(100% / 48);
+  padding: 0;
   border: 0;
-  border-inline-start: 2px solid var(--tempo-ui-accent);
-  border-radius: 4px;
-  background: var(--tempo-ui-hover);
-  color: var(--text-normal);
+  border-radius: 6px;
+  background: transparent;
   box-shadow: none;
-  font-size: 12px;
+  cursor: copy;
+}
+.tempo-root button.tempo-schedule-slot:hover { background: var(--tempo-ui-hover); }
+.tempo-root button.tempo-schedule-slot:focus-visible { outline: 2px solid var(--tempo-ui-accent); outline-offset: -2px; }
+
+/* Pastel fill and same-hue text, both mixed from the calendar's or project's own colour. */
+.tempo-schedule-all-day li,
+.tempo-root .tempo-schedule-event,
+.tempo-root .tempo-schedule-filters button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--tempo-block-color, var(--tempo-ui-accent)) 24%, var(--tempo-schedule-solid));
+  color: color-mix(in oklab, var(--tempo-block-color, var(--tempo-ui-accent)) 38%, var(--text-normal));
+}
+.tempo-root .tempo-schedule-event {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 0;
+  padding: 4px 6px 3px 12px;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.3;
+  overflow: hidden;
   text-align: start;
-  overflow-wrap: anywhere;
   white-space: normal;
 }
+.tempo-schedule-event::before {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--tempo-block-color, var(--tempo-ui-accent));
+}
+.tempo-schedule-event-title { flex: none; max-height: 2.6em; overflow: hidden; font-weight: 620; overflow-wrap: anywhere; }
+.tempo-schedule-event .tempo-schedule-ring { display: inline-block; width: 10px; height: 10px; margin-inline-end: 5px; border-width: 1.5px; border-color: currentColor; vertical-align: -1px; }
+.tempo-schedule-event small { flex: none; overflow: hidden; color: inherit; font-size: 11px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-root .tempo-schedule-event.is-short { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding-block: 0; }
+.is-short .tempo-schedule-event-title { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.is-short small { flex: 0 9 auto; }
+.tempo-root .tempo-schedule-event.is-free {
+  background: repeating-linear-gradient(135deg,
+    color-mix(in oklab, var(--tempo-block-color, var(--tempo-ui-accent)) 20%, var(--tempo-schedule-solid)) 0 6px,
+    color-mix(in oklab, var(--tempo-block-color, var(--tempo-ui-accent)) 9%, var(--tempo-schedule-solid)) 6px 12px);
+}
+.tempo-schedule-event.is-done .tempo-schedule-ring { background: currentColor; }
+.tempo-schedule-event.is-done .tempo-schedule-event-title { text-decoration: line-through; text-decoration-thickness: 1px; }
+.tempo-root button.tempo-schedule-event { cursor: pointer; }
+.tempo-root button.tempo-schedule-event:focus-visible { outline: 2px solid var(--tempo-block-color, var(--tempo-ui-accent)); outline-offset: 1px; }
+/* While a task is being placed, a press goes to the time under a block, which then names the conflict. */
+.is-placing .tempo-schedule-event { pointer-events: none; }
+.tempo-root .tempo-schedule-event.is-draft { z-index: 2; box-shadow: 0 0 0 2px var(--tempo-block-color, var(--tempo-ui-accent)), 0 6px 16px rgb(0 0 0 / .16); }
+.tempo-root .tempo-schedule-event.is-conflict { --tempo-block-color: var(--color-red, #e5484d) !important; }
+.tempo-schedule-now { position: absolute; z-index: 1; inset-inline: 0; height: 2px; background: var(--color-red, #e5484d); pointer-events: none; }
+.tempo-schedule-now::before { content: ""; position: absolute; top: -3px; inset-inline-start: -4px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
 
-.tempo-schedule-event small { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
-.tempo-root .tempo-schedule-event.is-free { border-inline-start-color: var(--tempo-ui-border); }
+.tempo-schedule-dock { position: absolute; z-index: 3; inset-inline: 8px 16px; bottom: 14px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+.tempo-schedule-dock > * { pointer-events: auto; }
+.tempo-root button.tempo-schedule-today,
+.tempo-schedule-filters {
+  background: var(--tempo-schedule-raised);
+  box-shadow: var(--tempo-shadow-button), 0 4px 14px rgb(0 0 0 / .1);
+}
+.tempo-root button.tempo-schedule-today {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-normal);
+  line-height: 1.1;
+}
+.tempo-schedule-today small { font-size: 10px; font-weight: 600; }
+.tempo-schedule-today span { font-size: 18px; font-weight: 680; }
+.tempo-schedule-filters { display: flex; gap: 5px; min-width: 0; padding: 4px; border-radius: 99px; overflow-x: auto; scrollbar-width: none; }
+.tempo-root .tempo-schedule-filters button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  max-width: 180px;
+  height: 36px;
+  padding: 0 14px 0 11px;
+  border: 0;
+  border-radius: 99px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tempo-root .tempo-schedule-filters button::before { content: ""; flex: none; width: 3px; height: 15px; border-radius: 3px; background: var(--tempo-block-color, var(--tempo-ui-accent)); }
+.tempo-root .tempo-schedule-filters button[aria-pressed="false"] { background: transparent; color: var(--text-muted); font-weight: 450; }
+.tempo-root .tempo-schedule-filters button[aria-pressed="false"]::before { background: var(--text-faint); }
+
+.tempo-root .tempo-calendar-month-header .tempo-schedule-modes button.tempo-action-btn { width: auto; height: 30px; padding: 0 10px; }
+
+/* Here the whole page scrolls, so the timeline keeps a height of its own. */
+@container tempo-pane (max-width: 680px) {
+  .tempo-schedule-timeline { flex: none; height: clamp(320px, 62vh, 640px); }
+}
+@container tempo-calendar (min-width: 760px) {
+  .tempo-day-schedule { grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: minmax(320px, 1fr); }
+  .tempo-day-schedule > :only-child { grid-column: 1 / -1; }
+  .tempo-schedule-pending { padding: 14px; overflow-y: auto; border-bottom: 0; border-inline-end: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
+  .tempo-schedule-pending-list { flex-direction: column; overflow: visible; }
+  .tempo-root button.tempo-schedule-pending-task { width: 100%; max-width: none; cursor: grab; }
+  .tempo-schedule-pending-title { white-space: normal; overflow-wrap: anywhere; }
+}
+@container tempo-calendar (max-width: 480px) {
+  .tempo-root button.tempo-calendar-month-toggle { font-size: 24px; }
+  .tempo-root .tempo-schedule-filters button { height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tempo-calendar-month-toggle svg { transition: none; }
+}
 
 .tempo-material-stack {
   display: grid;

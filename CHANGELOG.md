@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.71.4] - 2026-12-22
+
+### Added
+
+- Crisp Launchpad 的「今天」现在能标出过了计划时间还没动手的任务，规则和 Tempo 的任务列表相同。需要 Launchpad 0.19.3。
+
 ## [0.71.3] - 2026-12-22
 
 ### Fixed

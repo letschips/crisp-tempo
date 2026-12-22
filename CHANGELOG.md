@@ -2,6 +2,13 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.71.0] - 2026-12-22
+
+### Changed
+
+- 任务前的圆圈改为手绘：各个列表、子任务和排程页统一成铅笔圈，完成时是手画的勾。
+- 侧栏的项目进度环改为铅笔底圈，颜色和排程页一致；0% 的圆圈更清楚。
+
 ## [0.70.0] - 2026-12-22
 
 ### Changed

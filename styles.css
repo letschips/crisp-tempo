@@ -5686,13 +5686,14 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-schedule-pending-task,
 .tempo-schedule-all-day li,
 .tempo-schedule-event,
-.tempo-schedule-filters button { --tempo-sketch: color-mix(in oklab, var(--tempo-block-color, var(--tempo-ui-accent)) 58%, var(--tempo-schedule-lead)); }
+.tempo-schedule-filters button,
+.tempo-project-ring { --tempo-sketch: color-mix(in oklab, var(--tempo-block-color, var(--tempo-ui-accent)) 58%, var(--tempo-lead)); }
+.tempo-root { --tempo-lead: #857d72; }
+.theme-dark .tempo-root { --tempo-lead: #a39c92; }
 .tempo-day-schedule {
-  --tempo-schedule-lead: #857d72;
   --tempo-schedule-pencil: color-mix(in srgb, var(--text-normal) 58%, transparent);
-  --tempo-schedule-red: color-mix(in oklab, var(--color-red, #e5484d) 74%, var(--tempo-schedule-lead));
+  --tempo-schedule-red: color-mix(in oklab, var(--color-red, #e5484d) 74%, var(--tempo-lead));
 }
-.theme-dark .tempo-day-schedule { --tempo-schedule-lead: #a39c92; }
 .theme-dark .tempo-day-schedule { --tempo-schedule-raised: color-mix(in srgb, var(--text-normal) 9%, var(--background-primary)); }
 
 .tempo-schedule-pending { min-width: 0; padding: 10px 14px; border-bottom: var(--tempo-hairline, 1px) solid var(--tempo-ui-border); }
@@ -5731,14 +5732,9 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-root button.tempo-schedule-pending-task[aria-pressed="true"] { border-color: var(--tempo-sketch); box-shadow: 0 0 0 1.2px var(--tempo-sketch); }
 .tempo-schedule-pending-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tempo-schedule-pending-task small { grid-column: 2; color: var(--text-muted); font-size: 11px; }
-.tempo-schedule-ring {
-  flex: none;
-  width: 13px;
-  height: 13px;
-  border: 1.6px solid var(--tempo-sketch);
-  border-radius: 56% 44% 52% 48% / 46% 55% 45% 54%;
-  transform: rotate(-14deg);
-}
+.tempo-schedule-ring { flex: none; width: 15px; height: 15px; border-radius: 50%; color: var(--tempo-sketch); }
+.tempo-schedule-ring svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.tempo-schedule-ring .tempo-ring-fill { stroke: none; }
 .tempo-schedule-hint button { margin-inline-start: 8px; }
 .tempo-root .tempo-schedule-hint button.tempo-toast-undo { display: inline-block; background: var(--tempo-ui-hover); color: var(--text-normal); }
 .tempo-schedule-hint { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; }
@@ -5861,7 +5857,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-sketch-pencil { stroke: var(--tempo-schedule-pencil); stroke-width: 1.1; }
 .tempo-sketch-bar { stroke: var(--tempo-sketch); stroke-width: 3; }
 .tempo-schedule-event-title { flex: none; max-height: 2.6em; overflow: hidden; font-weight: 620; overflow-wrap: anywhere; }
-.tempo-schedule-event .tempo-schedule-ring { display: inline-block; width: 10px; height: 10px; margin-inline-end: 5px; border-width: 1.5px; border-color: currentColor; vertical-align: -1px; }
+.tempo-schedule-event .tempo-schedule-ring { display: inline-block; width: 13px; height: 13px; margin-inline-end: 4px; color: inherit; vertical-align: -2px; }
 .tempo-schedule-event small { flex: none; overflow: hidden; color: inherit; font-size: 11px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
 .tempo-root .tempo-schedule-event.is-short { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding-block: 0; }
 .is-short .tempo-schedule-event-title { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
@@ -5872,7 +5868,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .is-planned .tempo-schedule-sketch .tempo-sketch-wash { fill: color-mix(in oklab, var(--tempo-sketch) 15%, color-mix(in srgb, var(--tempo-schedule-solid) 92%, transparent)); }
 button .tempo-schedule-ring { position: relative; cursor: pointer; }
 button .tempo-schedule-ring::after { content: ""; position: absolute; inset: -6px; }
-button .tempo-schedule-ring:hover { background: color-mix(in srgb, currentColor 30%, transparent); }
+button .tempo-schedule-ring:hover .tempo-ring-fill { fill: color-mix(in srgb, currentColor 30%, transparent); }
 .tempo-schedule-resize { position: absolute; inset: auto 0 0; height: 7px; cursor: ns-resize; }
 .is-short .tempo-schedule-resize { height: 5px; }
 .tempo-schedule-event:hover .tempo-schedule-resize::after {
@@ -5886,7 +5882,7 @@ button .tempo-schedule-ring:hover { background: color-mix(in srgb, currentColor 
   background: currentColor;
   opacity: .5;
 }
-.tempo-schedule-event.is-done .tempo-schedule-ring { background: currentColor; }
+.tempo-schedule-event.is-done .tempo-ring-fill { fill: color-mix(in srgb, currentColor 60%, transparent); }
 .tempo-schedule-event.is-done .tempo-schedule-event-title { text-decoration: line-through; text-decoration-thickness: 1px; }
 .tempo-root button.tempo-schedule-event { cursor: pointer; }
 .tempo-root button.tempo-schedule-event:focus-visible { outline: 2px solid var(--tempo-sketch); outline-offset: 1px; }
@@ -6612,7 +6608,8 @@ body.theme-dark .tempo-root {
 .tempo-sidebar-card .is-active .tempo-nav-badge { color: inherit; }
 .tempo-sidebar-card .tempo-cycle-now { padding: 2px 5px; border-radius: 6px; background: var(--tempo-ui-hover); }
 .tempo-ended-project-status { color: var(--text-faint); font-size: 10px; }
-.tempo-sidebar-card .tempo-project-ring { width: 15px; height: 15px; flex: none; }
+.tempo-sidebar-card .tempo-project-ring { width: 16px; height: 16px; flex: none; overflow: visible; color: var(--tempo-sketch); }
+.tempo-sidebar-card .tempo-project-ring[data-ended] { color: var(--text-faint); }
 .tempo-sidebar-card .tempo-project-attention.is-allDone { color: var(--text-muted); font-size: 11px; }
 .tempo-nav-row { position: relative; }
 .tempo-ended-tree { margin-left: 18px; }

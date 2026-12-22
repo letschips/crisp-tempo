@@ -5728,6 +5728,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   border-radius: 50%;
 }
 .tempo-schedule-hint button { margin-inline-start: 8px; }
+.tempo-root .tempo-schedule-hint button.tempo-toast-undo { display: inline-block; background: var(--tempo-ui-hover); color: var(--text-normal); }
 .tempo-schedule-hint { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; }
 .tempo-schedule-draft { margin-top: 10px; font-size: 12px; }
 .tempo-schedule-draft label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
@@ -5937,7 +5938,7 @@ button .tempo-schedule-ring:hover { background: color-mix(in srgb, currentColor 
   .tempo-root button.tempo-schedule-pending-task { width: 100%; max-width: none; cursor: grab; }
   .tempo-root button.tempo-schedule-pending-task:active { cursor: grabbing; }
   /* Stays in view under a long list; the offset covers the padding cards would show through. */
-  .tempo-schedule-draft { position: sticky; z-index: 1; bottom: -14px; padding: 10px; border-radius: 10px; background: var(--tempo-schedule-raised); box-shadow: var(--tempo-shadow-button); }
+  :is(.tempo-schedule-draft, .tempo-schedule-hint.is-result) { position: sticky; z-index: 1; bottom: -14px; padding: 10px; border-radius: 10px; background: var(--tempo-schedule-raised); box-shadow: var(--tempo-shadow-button); }
   .tempo-schedule-pending-title { white-space: normal; overflow-wrap: anywhere; }
 }
 @container tempo-calendar (max-width: 480px) {

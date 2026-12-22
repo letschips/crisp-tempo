@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.68.0] - 2026-12-22
+
+### Added
+
+- 日历「排程」遇到时间冲突时，可以点「仍然排程」保存。不点就不会保存。
+
 ## [0.67.0] - 2026-12-22
 
 ### Added

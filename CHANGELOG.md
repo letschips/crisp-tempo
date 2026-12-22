@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.70.0] - 2026-12-22
+
+### Changed
+
+- 日历「排程」改为手绘画法：铅笔描边、蜡笔涂色，颜色更柔和，和顶部菜园一致。项目和日历原来的颜色设置不变。
+
 ## [0.69.0] - 2026-12-22
 
 ### Changed

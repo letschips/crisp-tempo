@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.73.1] - 2026-12-23
+
+### Fixed
+
+- 超过 120 条的列表（如「已完成」）拖动滚动条或一次滚很远时，不再突然跳到最底部。
+
 ## [0.73.0] - 2026-12-23
 
 ### Added

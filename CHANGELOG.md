@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.71.5] - 2026-12-23
+
+### Fixed
+
+- 复盘和侧栏的 7 天小柱不再计入演示任务（ID 以 `demo-` 开头的录屏数据），标签脉络照常显示它们。
+
 ## [0.71.4] - 2026-12-22
 
 ### Added

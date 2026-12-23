@@ -5642,6 +5642,13 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-pad-sketch .tempo-pad-under { opacity: .7; }
 .tempo-pad-sketch .tempo-pad-holes { fill: var(--tempo-pad-pencil); stroke: none; }
 .tempo-pad-sketch .tempo-pad-wire { stroke: color-mix(in srgb, var(--text-normal) 66%, transparent); stroke-width: 1.7; }
+/* A page being turned, see calendar-turn.tsx; the month buttons stay on top and clickable. */
+.tempo-pad-turn, .tempo-pad-turn > * { position: absolute; inset: 0; pointer-events: none; }
+.tempo-pad-turn { z-index: 2; }
+.tempo-pad-turn > svg { width: 100%; height: 100%; overflow: visible; }
+.tempo-pad-flap { fill: color-mix(in srgb, var(--text-normal) 5%, transparent); stroke: var(--tempo-pad-pencil); stroke-width: 1.1; stroke-linejoin: round; }
+.tempo-pad-flap-shade { fill: none; stroke: var(--tempo-pad-pencil); stroke-width: .9; stroke-linecap: round; opacity: .55; }
+.is-pad > .tempo-calendar-month-header > button { position: relative; z-index: 3; }
 .is-pad .tempo-calendar-month-header { margin-bottom: 6px; }
 .is-pad .tempo-calendar-month-header h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
 .is-pad .tempo-calendar-month-header h2 small { margin-inline-start: 4px; color: var(--text-muted); font-size: 15px; font-weight: 450; letter-spacing: 0; }

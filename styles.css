@@ -239,6 +239,13 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   animation: tempo-garden-sway 720ms ease-in-out;
 }
 
+/* A finished task joined a day's bush. */
+.tempo-garden-plant.is-swaying {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tempo-garden-sway 720ms ease-in-out;
+}
+
 .tempo-garden-tag { animation: tempo-garden-fade 140ms ease-out both; }
 .tempo-garden-art .tempo-garden-tag text { font-size: 10px; font-variant-numeric: tabular-nums; }
 .tempo-garden-art .tempo-garden-tag text.tempo-garden-tag-date { font-size: 10.5px; font-weight: 600; fill: var(--text-normal); }
@@ -6078,6 +6085,61 @@ button .tempo-schedule-ring:hover .tempo-ring-fill { fill: color-mix(in srgb, cu
 .tempo-root .tempo-schedule-filters button[aria-pressed="false"]::before { background: var(--text-faint); }
 
 .tempo-root .tempo-calendar-month-header .tempo-schedule-modes button.tempo-action-btn { width: auto; height: 30px; padding: 0 10px; }
+
+/* A whole week: the dates move over the timeline, and the blocks keep to what a narrow day can hold. */
+.tempo-root .tempo-day-schedule.is-week { grid-template-columns: 196px minmax(0, 1fr); grid-template-rows: minmax(320px, 1fr); border-top: 0; }
+.tempo-root .tempo-day-schedule.is-week.is-folded { grid-template-columns: 38px minmax(0, 1fr); }
+.is-week .tempo-schedule-head { padding: 2px 3px 6px; }
+.is-week .tempo-schedule-head time { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.is-week .tempo-schedule-head small { color: var(--text-muted); font-size: 11px; font-weight: 450; }
+.is-week .tempo-schedule-head b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--text-normal); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.is-week .tempo-schedule-head.is-today b { background: var(--text-normal); color: var(--background-primary); }
+.is-week .tempo-schedule-all-day li { padding-inline: 6px; }
+.is-week .tempo-schedule-lane.is-today { background: color-mix(in srgb, var(--text-normal) 3.5%, transparent); }
+.is-week .tempo-schedule-lane.is-past .tempo-schedule-event { opacity: .62; }
+.tempo-root .is-week .tempo-schedule-event { padding: 4px 4px 3px 11px; font-size: 12px; }
+.tempo-root .is-week .tempo-schedule-event.is-short { padding-block: 0; }
+.is-week .tempo-schedule-event-title { max-height: calc(var(--tempo-title-lines, 3) * 1.3em); }
+.is-week .tempo-schedule-event small { font-size: 10.5px; }
+/* Wider than the day it belongs to, so it opens towards the middle of the week. */
+.is-week .tempo-schedule-conflict { inset-inline: 3px auto; width: 210px; }
+.is-week .is-late .tempo-schedule-conflict { inset-inline: auto 3px; }
+.tempo-root .is-week .tempo-schedule-pools button.tempo-action-btn { padding: 0 5px; }
+.tempo-root button.tempo-schedule-fold {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.tempo-root button.tempo-schedule-unfold {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-inline-end: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.tempo-root button:is(.tempo-schedule-fold, .tempo-schedule-unfold):not(:disabled):hover { background: var(--tempo-ui-hover); color: var(--text-normal); }
+.tempo-root button:is(.tempo-schedule-fold, .tempo-schedule-unfold):focus-visible { outline: 2px solid var(--tempo-ui-accent); outline-offset: -2px; }
+.tempo-schedule-unfold span { letter-spacing: 2px; writing-mode: vertical-rl; }
+.tempo-schedule-unfold small { padding: 1px 6px; border-radius: 9px; background: var(--tempo-ui-hover); font-size: 11px; }
+.tempo-schedule-dock .tempo-schedule-hint { flex: none; max-width: 60%; margin: 0 0 0 auto; }
 
 /* Here the whole page scrolls, so the timeline keeps a height of its own. */
 @container tempo-pane (max-width: 680px) {

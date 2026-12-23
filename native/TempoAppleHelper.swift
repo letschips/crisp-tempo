@@ -415,8 +415,11 @@ func runApplyReminders(_ request: [String: Any]) throws -> [String: Any] {
       object["requestedId"] = id ?? NSNull()
       results.append(["id": id ?? NSNull(), "ok": true, "reminder": object])
     } catch let error as HelperError {
+      // This helper keeps running: without this, the next read would return the edits that failed.
+      reminder.rollback()
       results.append(["id": id ?? NSNull(), "ok": false, "code": error.code, "message": error.message])
     } catch {
+      reminder.rollback()
       results.append(["id": id ?? NSNull(), "ok": false, "code": "eventkit_error", "message": error.localizedDescription])
     }
   }
@@ -619,6 +622,7 @@ func runApplyEvents(_ request: [String: Any]) throws -> [String: Any] {
       try store.save(event, span: .thisEvent, commit: false)
       updates.append(["id": id ?? NSNull(), "ok": true, "event": blockEventObject(event)])
     } catch {
+      event.rollback()
       updates.append(["id": id ?? NSNull(), "ok": false, "code": "eventkit_error", "message": error.localizedDescription])
     }
   }
@@ -633,6 +637,7 @@ func runApplyEvents(_ request: [String: Any]) throws -> [String: Any] {
       try store.remove(event, span: .thisEvent, commit: false)
       deletes.append(["id": id ?? NSNull(), "ok": true])
     } catch {
+      event.rollback()
       deletes.append(["id": id ?? NSNull(), "ok": false, "code": "eventkit_error", "message": error.localizedDescription])
     }
   }

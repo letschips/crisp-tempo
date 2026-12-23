@@ -1765,10 +1765,9 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-datepicker-wrapper {
   position: relative;
   width: 100%;
-  z-index: 50;
 }
 
-/* The open picker stays above the date fields after it (each field is its own z-index layer). */
+/* Only the open picker is raised, above the date fields after it. */
 .tempo-datepicker-wrapper.is-open {
   z-index: 10060;
 }
@@ -1877,7 +1876,6 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   z-index: 10050 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  animation: tempoFadeIn 0.12s ease-out;
 }
 
 .tempo-datepicker-popover.is-top {
@@ -2003,7 +2001,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 
 .tempo-datepicker-day.is-selected {
   background-color: var(--tempo-ui-accent) !important;
-  color: #ffffff !important;
+  color: var(--text-on-accent, #fff) !important;
   font-weight: 600;
 }
 
@@ -2237,7 +2235,6 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   z-index: 10000;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  animation: tempoFadeIn 0.15s ease-out;
 }
 
 .theme-dark .tempo-modal-backdrop {
@@ -3217,7 +3214,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 
 .is-mobile .tempo-task-row,
 .is-phone .tempo-task-row {
-  height: 44px !important;
+  height: 44px;
 }
 
 .is-mobile .tempo-inspector-back-btn,
@@ -6002,8 +5999,8 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-schedule-event .tempo-schedule-ring { display: inline-block; width: 13px; height: 13px; margin-inline-end: 4px; color: inherit; vertical-align: -2px; }
 .tempo-schedule-event small { flex: none; overflow: hidden; color: inherit; font-size: 11px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
 .tempo-root .tempo-schedule-event.is-short { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding-block: 0; }
-.is-short .tempo-schedule-event-title { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
-.is-short small { flex: 0 9 auto; }
+.tempo-schedule-event.is-short .tempo-schedule-event-title { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-schedule-event.is-short small { flex: 0 9 auto; }
 .is-free .tempo-schedule-sketch .tempo-sketch-wash { fill: color-mix(in oklab, var(--tempo-sketch) 9%, color-mix(in srgb, var(--tempo-schedule-solid) 92%, transparent)); }
 /* Only a time in Tempo so far: it also still waits among the unscheduled tasks. */
 .is-planned .tempo-sketch-pencil { stroke-dasharray: 6 4; }
@@ -6012,7 +6009,7 @@ button .tempo-schedule-ring { position: relative; cursor: pointer; }
 button .tempo-schedule-ring::after { content: ""; position: absolute; inset: -6px; }
 button .tempo-schedule-ring:hover .tempo-ring-fill { fill: color-mix(in srgb, currentColor 30%, transparent); }
 .tempo-schedule-resize { position: absolute; inset: auto 0 0; height: 7px; cursor: ns-resize; }
-.is-short .tempo-schedule-resize { height: 5px; }
+.tempo-schedule-event.is-short .tempo-schedule-resize { height: 5px; }
 .tempo-schedule-event:hover .tempo-schedule-resize::after {
   content: "";
   position: absolute;
@@ -6163,7 +6160,11 @@ button .tempo-schedule-ring:hover .tempo-ring-fill { fill: color-mix(in srgb, cu
 }
 @media (prefers-reduced-motion: reduce) {
   .tempo-calendar-month-toggle svg { transition: none; }
+  .tempo-window-card { animation: none; }
 }
+/* A finger needs more room than a pointer. */
+.is-mobile .tempo-root .tempo-schedule-lengths button.tempo-action-btn { min-width: 40px; height: 36px; }
+.is-mobile .tempo-root .tempo-schedule-conflict button.tempo-action-btn { height: 36px; }
 
 .tempo-material-stack {
   display: grid;

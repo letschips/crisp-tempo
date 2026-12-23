@@ -5625,6 +5625,121 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 
 .tempo-calendar-header-actions { display: flex; align-items: center; gap: 10px; }
 
+/* List: the month is a desk calendar in pencil, drawn by calendar-pad.tsx. */
+.tempo-calendar-month.is-pad {
+  --tempo-pad-pencil: color-mix(in srgb, var(--text-normal) 52%, transparent);
+  --tempo-pad-paper: color-mix(in srgb, white 46%, transparent);
+  --tempo-pad-red: color-mix(in oklab, var(--color-red, #e5484d) 82%, var(--tempo-lead));
+  --tempo-sketch: color-mix(in oklab, var(--tempo-ui-accent) 66%, var(--tempo-lead));
+  position: relative;
+  isolation: isolate;
+  padding: 32px clamp(6px, 2.2cqi, 16px) 20px;
+}
+.theme-dark .tempo-calendar-month.is-pad { --tempo-pad-paper: color-mix(in srgb, var(--text-normal) 5%, transparent); }
+.tempo-pad-sketch { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tempo-pad-sketch path { fill: none; stroke: var(--tempo-pad-pencil); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.tempo-pad-sketch .tempo-pad-sheet { fill: var(--tempo-pad-paper); }
+.tempo-pad-sketch .tempo-pad-under { opacity: .7; }
+.tempo-pad-sketch .tempo-pad-holes { fill: var(--tempo-pad-pencil); stroke: none; }
+.tempo-pad-sketch .tempo-pad-wire { stroke: color-mix(in srgb, var(--text-normal) 66%, transparent); stroke-width: 1.7; }
+.is-pad .tempo-calendar-month-header { margin-bottom: 6px; }
+.is-pad .tempo-calendar-month-header h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+.is-pad .tempo-calendar-month-header h2 small { margin-inline-start: 4px; color: var(--text-muted); font-size: 15px; font-weight: 450; letter-spacing: 0; }
+.is-pad .tempo-calendar-weekday { padding-bottom: 4px; border-bottom: 0; }
+.tempo-pad-rule { grid-column: 1 / -1; width: 100%; height: 4px; margin-bottom: 4px; }
+.tempo-pad-rule path { fill: none; stroke: var(--tempo-pad-pencil); stroke-width: .8; vector-effect: non-scaling-stroke; }
+.tempo-root .is-pad button.tempo-calendar-day { height: 54px; padding-top: 7px; font-size: 15px; }
+.is-pad .tempo-calendar-number { position: relative; }
+.is-pad .tempo-calendar-number > span { position: relative; }
+.tempo-root .is-pad .tempo-calendar-day[aria-pressed="true"] .tempo-calendar-number,
+.tempo-root .is-pad .tempo-calendar-day[aria-current="date"] .tempo-calendar-number { background: transparent; box-shadow: none; color: inherit; }
+.tempo-calendar-ring { position: absolute; inset: -5px; width: 38px; height: 38px; overflow: visible; }
+.tempo-calendar-ring path { fill: none; stroke: var(--tempo-pad-red); stroke-width: 1.35; stroke-linecap: round; }
+.tempo-calendar-wash { position: absolute; inset: -1px; width: 30px; height: 30px; overflow: visible; }
+.tempo-wash-fill { fill: var(--tempo-sketch); opacity: .2; }
+.tempo-wash-crayon { fill: none; stroke: var(--tempo-sketch); stroke-width: 2.6; stroke-linecap: round; opacity: .3; }
+.tempo-calendar-tally { flex: none; width: 30px; height: 12px; }
+.tempo-calendar-tally path { fill: none; stroke: var(--tempo-sketch); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.tempo-calendar-tapes { position: absolute; z-index: 1; top: 2px; display: flex; gap: 1px; }
+.tempo-calendar-tape {
+  --tempo-tape: color-mix(in oklab, var(--tempo-block-color, var(--tempo-ui-accent)) 62%, var(--tempo-lead));
+  width: 24px;
+  height: 7px;
+}
+.tempo-calendar-tape:not(:only-child) { width: 15px; }
+.tempo-calendar-tape path { fill: var(--tempo-tape); opacity: .72; }
+.is-pad .tempo-calendar-day.is-outside > svg,
+.is-pad .tempo-calendar-day.is-outside > .tempo-calendar-tapes,
+.is-pad .tempo-calendar-day.is-outside .tempo-sticker { opacity: .5; }
+
+/* Stickers: the drawing takes the number's place and the number moves to a tag on its corner. */
+.tempo-sticker {
+  --tempo-tone: var(--color-yellow, #e0ac00);
+  --tempo-sticker-paper: color-mix(in oklab, color-mix(in oklab, var(--tempo-tone) 20%, white) 94%, transparent);
+  --tempo-sticker-ink: color-mix(in srgb, var(--text-normal) 74%, transparent);
+  overflow: visible;
+}
+.theme-dark .tempo-sticker { --tempo-sticker-paper: color-mix(in oklab, var(--tempo-tone) 24%, #2b2926); }
+.tempo-sticker.is-red { --tempo-tone: var(--color-red, #e5484d); }
+.tempo-sticker.is-green { --tempo-tone: var(--color-green, #3e9b4f); }
+.tempo-sticker.is-blue { --tempo-tone: var(--color-blue, #3a78d6); }
+.tempo-sticker.is-purple { --tempo-tone: var(--color-purple, #8161c9); }
+.tempo-sticker.is-orange { --tempo-tone: var(--color-orange, #d97a2b); }
+.tempo-sticker path { fill: none; stroke: var(--tempo-sticker-ink); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.tempo-sticker .is-paper { fill: var(--tempo-sticker-paper); stroke-width: 1; }
+.tempo-sticker :is(.f-red, .f-green, .f-blue, .f-purple, .f-orange, .f-yellow) { fill: color-mix(in oklab, var(--tempo-fill) 68%, var(--tempo-lead)); }
+.tempo-sticker :is(.s-red, .s-yellow) { stroke: color-mix(in oklab, var(--tempo-fill) 78%, var(--tempo-lead)); stroke-width: 2.2; }
+.tempo-sticker :is(.f-red, .s-red) { --tempo-fill: var(--color-red, #e5484d); }
+.tempo-sticker .f-green { --tempo-fill: var(--color-green, #3e9b4f); }
+.tempo-sticker .f-blue { --tempo-fill: var(--color-blue, #3a78d6); }
+.tempo-sticker .f-purple { --tempo-fill: var(--color-purple, #8161c9); }
+.tempo-sticker .f-orange { --tempo-fill: var(--color-orange, #d97a2b); }
+.tempo-sticker :is(.f-yellow, .s-yellow) { --tempo-fill: color-mix(in oklab, var(--color-yellow, #e0ac00) 60%, #ffc62e); }
+.tempo-calendar-number .tempo-sticker { position: absolute; inset: -4px -2px auto; width: 32px; height: 32px; }
+.is-pad .has-sticker .tempo-calendar-number > span {
+  position: absolute;
+  inset-block-start: 17px;
+  inset-inline-start: 18px;
+  min-width: 17px;
+  padding: 0 3px;
+  border: 1px solid var(--tempo-pad-pencil);
+  border-radius: 7px 6px 8px 6px;
+  background: var(--background-primary);
+  font-size: 11px;
+  line-height: 13px;
+  text-align: center;
+}
+.has-sticker .tempo-calendar-wash { inset: -7px; width: 42px; height: 42px; }
+.is-pad .has-sticker[aria-pressed="true"] .tempo-calendar-number > span {
+  border-color: var(--tempo-sketch);
+  background: var(--tempo-sketch);
+  color: var(--background-primary);
+}
+.has-sticker .tempo-calendar-ring { inset: -11px; width: 50px; height: 50px; }
+.has-sticker .tempo-calendar-ring path { stroke-width: 1.05; }
+.tempo-sticker-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 46px);
+  gap: 2px;
+  padding: 8px 4px 10px;
+  border-bottom: 1px solid var(--tempo-ui-border);
+}
+.tempo-root .tempo-sticker-picker button {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.tempo-sticker-picker .tempo-sticker { width: 34px; height: 34px; }
+.tempo-root .tempo-sticker-picker button:hover { background: var(--tempo-ui-hover); }
+.tempo-root .tempo-sticker-picker button[aria-pressed="true"] { background: color-mix(in srgb, var(--tempo-ui-accent) 20%, transparent); }
+.tempo-root .tempo-sticker-picker button:focus-visible { outline: 2px solid var(--tempo-ui-accent); outline-offset: -2px; }
+
 /* Schedule: the month folds into one week, and the timeline takes the rest of the card. */
 .tempo-calendar-body.is-scheduling {
   display: flex;

@@ -996,6 +996,18 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   align-self: flex-start;
 }
 
+.tempo-source-draft {
+  max-width: 100%;
+}
+.tempo-source-draft > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tempo-source-draft > svg {
+  flex-shrink: 0;
+}
+
 .tempo-project-dot {
   width: 6px;
   height: 6px;

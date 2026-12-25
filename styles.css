@@ -675,9 +675,8 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 }
 
 .tempo-card-title {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.015em;
   color: var(--text-normal);
   display: flex;
   align-items: center;
@@ -704,8 +703,8 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   background-color: var(--tempo-ui-accent);
   border: 1px solid var(--tempo-ui-accent);
   color: var(--text-on-accent, #fff);
-  font-size: 11.5px;
-  font-weight: 550;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -737,11 +736,11 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 }
 
 .tempo-group-header {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   padding: 12px 8px 6px;
   display: flex;
   align-items: center;
@@ -777,39 +776,8 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   background-color: color-mix(in srgb, var(--tempo-ui-accent) 14%, transparent);
 }
 
-/* Divider drawn inset: a border-bottom bent up along the row's rounded corners. */
-.tempo-task-row::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 0;
-  height: 1px;
-  background: color-mix(in srgb, var(--tempo-ui-border) 60%, transparent);
-  pointer-events: none;
-}
-
-.tempo-task-row:hover::after,
-.tempo-task-row.is-selected::after,
-.tempo-task-row:last-child::after {
-  display: none;
-}
-
 .tempo-task-row.is-done {
   opacity: 0.55;
-}
-
-/* Today wraps each row in a group so its subtasks can open under it. The divider then follows
-   the group, not the row: hidden for the last group, and drawn under the subtasks when open. */
-.tempo-row-group > .tempo-task-row::after {
-  display: block;
-}
-
-.tempo-row-group > .tempo-task-row:hover::after,
-.tempo-row-group > .tempo-task-row.is-selected::after,
-.tempo-row-group:last-child > .tempo-task-row::after,
-.tempo-row-group.is-expanded > .tempo-task-row::after {
-  display: none;
 }
 
 .tempo-subtask-badge.is-toggle {
@@ -818,7 +786,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   margin: 0;
   padding: 1px 5px !important;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
   box-shadow: none;
   cursor: pointer;
 }
@@ -849,17 +817,6 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   padding-bottom: 4px;
 }
 
-.tempo-row-group.is-expanded:not(:last-child) > .tempo-row-subtree::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 0;
-  height: 1px;
-  background: color-mix(in srgb, var(--tempo-ui-border) 60%, transparent);
-  pointer-events: none;
-}
-
 .tempo-row-subtask {
   position: relative;
   display: flex;
@@ -868,7 +825,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   height: 30px;
   padding: 0 10px 0 32px;
   border-radius: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-normal);
   cursor: pointer;
   transition: background-color 0.1s ease;
@@ -3380,7 +3337,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   .tempo-task-row { height: 48px !important; }
   .tempo-status-btn { min-width: 34px; min-height: 34px; }
   /* Rows are 48px with a 34px mark 8px in: hang the subtask line from its centre. */
-  .tempo-row-subtask { height: 40px; padding-left: 40px; font-size: 14px; }
+  .tempo-row-subtask { height: 40px; padding-left: 40px; }
   .tempo-row-subtask::before,
   .tempo-row-subtask:not(:last-child)::after { left: 24.5px; }
   .tempo-row-subtask:first-child::before { top: -7px; height: calc(50% + 7px); }
@@ -7121,12 +7078,12 @@ body.theme-dark .tempo-root {
   .tempo-review button:is(.tempo-review-copy-btn, .tempo-ltl-pick-toggle),
   .tempo-review .tempo-review-switch button,
   .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn
-) { font-size: 11.5px; }
+) { font-size: 12px; }
 .tempo-root.tempo-root :is(
   .tempo-review button:is(.tempo-review-copy-btn, .tempo-ltl-pick-toggle),
   .tempo-review .tempo-review-switch button,
   .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn
-):not([aria-pressed="true"]) { font-weight: 550; }
+):not([aria-pressed="true"]) { font-weight: 500; }
 .tempo-root .tempo-review .tempo-review-switch,
 .tempo-root .tempo-review .tempo-review-switch button,
 .tempo-root .tempo-review button:is(.tempo-review-copy-btn, .tempo-review-nav-btn) { height: 26px; }

@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.77.0] - 2026-12-25
+
+### Added
+
+- 标签脉络切换跨度、筛选标签或更换显示的标签时，任务平滑移到新位置；悬停任务时，连线从标签一路画到卡片。
+
 ## [0.76.0] - 2026-12-25
 
 ### Added

@@ -6706,10 +6706,16 @@ body.theme-dark .tempo-root {
 .tempo-ltl-leader line, .tempo-ltl-leader path { stroke: color-mix(in srgb, var(--text-normal) 20%, transparent); stroke-width: 1; }
 .tempo-ltl-leader .is-branch { stroke-dasharray: 2 2; }
 /* Hovering a card lights its row from lane to card. */
-.tempo-ltl-ev.is-hl .tempo-ltl-thread, .tempo-ltl-ev.is-hl .tempo-ltl-link { stroke: var(--tempo-ltl-color); stroke-width: 1.75; opacity: 1; }
+.tempo-ltl-trace path { fill: none; stroke: var(--tempo-ltl-color); stroke-width: 1.75; animation: tempo-ltl-draw calc(var(--tempo-ltl-reach) * 280ms) linear backwards; }
+.tempo-ltl-trace path.is-out { stroke: color-mix(in srgb, var(--text-normal) 60%, transparent); stroke-width: 1.5; animation: tempo-ltl-draw calc((1 - var(--tempo-ltl-reach)) * 280ms) ease-out calc(var(--tempo-ltl-reach) * 280ms) backwards; }
+@keyframes tempo-ltl-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .tempo-ltl-trace path, .tempo-ltl-trace path.is-out { animation: none; } }
 .tempo-ltl-dot.is-hl { stroke: var(--text-normal); stroke-width: 1.75; }
 .tempo-ltl-spine-dot.is-hl { stroke: var(--text-normal); stroke-width: 1.5; }
-.tempo-ltl-leader.is-hl line, .tempo-ltl-leader.is-hl path { stroke: color-mix(in srgb, var(--text-normal) 60%, transparent); stroke-width: 1.5; stroke-dasharray: none; }
+/* Switching the span, filter or lanes: marks slide to their new place and old cards fade out. */
+.tempo-ltl-canvas.is-moving { overflow: clip; pointer-events: none; }
+.tempo-ltl-ghosts { position: absolute; top: 0; left: 0; pointer-events: none; }
+.tempo-ltl-ghosts > .tempo-ltl-card { width: max-content; }
 .tempo-ltl-hover {
   position: absolute;
   z-index: 4;

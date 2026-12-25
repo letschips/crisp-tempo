@@ -2,6 +2,16 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.77.3] - 2026-12-25
+
+### Changed
+
+- 列表计数、复盘、日程、标签脉络、侧栏和手机导航里的 9–10.5px 小字统一为 11px。
+
+### Fixed
+
+- 标签脉络的英文月份在手机上被切掉一截，改为 Dec 这样的短写；手机端日期列加宽 4px。
+
 ## [0.77.2] - 2026-12-25
 
 ### Changed

@@ -1225,6 +1225,11 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   min-width: 0;
 }
 
+.tempo-repeat-row > .tempo-datepicker-wrapper {
+  flex: 1 1 120px;
+  width: auto;
+}
+
 .tempo-repeat-row > .tempo-repeat-interval {
   flex: 0 0 64px;
   width: 64px;
@@ -1293,12 +1298,6 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   display: grid;
   gap: 4px;
   color: var(--text-muted);
-}
-
-.tempo-repeat-first-date input {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
 }
 
 /* Themes style every <button>; like .tempo-property-select, the link look needs !important to win. */
@@ -1755,9 +1754,9 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   font-variant-numeric: tabular-nums;
 }
 .tempo-relief-date { flex-wrap: wrap; }
-.tempo-relief-date input { min-width: 0; max-width: 100%; }
+.tempo-relief-date .tempo-datepicker-wrapper { width: 140px; }
 .tempo-root .tempo-relief button.tempo-btn-primary:disabled { opacity: .45; cursor: default; }
-.is-mobile .tempo-root :is(.tempo-capacity-action, .tempo-relief-row, .tempo-relief button, .tempo-relief-date input) {
+.is-mobile .tempo-root :is(.tempo-capacity-action, .tempo-relief-row, .tempo-relief button:not(.tempo-datepicker-popover *)) {
   min-height: 44px;
 }
 
@@ -1983,6 +1982,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   cursor: default;
 }
 
+.tempo-datepicker-day.is-dimmed.is-today { color: var(--text-faint); }
 .tempo-datepicker-day.is-today {
   font-weight: 700;
   color: var(--tempo-ui-accent);
@@ -2003,6 +2003,21 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   background-color: var(--tempo-ui-accent) !important;
   color: var(--text-on-accent, #fff) !important;
   font-weight: 600;
+}
+
+/* Obsidian and themes box every <button>; the calendar's days and arrows stay plain until hovered. */
+.tempo-root button:is(.tempo-datepicker-day, .tempo-datepicker-nav-btn) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.tempo-root button:is(.tempo-datepicker-day:not(:disabled), .tempo-datepicker-nav-btn):hover {
+  background: color-mix(in srgb, var(--text-normal) 10%, transparent);
+}
+.tempo-root button.tempo-datepicker-day:focus-visible {
+  outline: 2px solid var(--tempo-ui-accent);
+  outline-offset: -2px;
 }
 
 .tempo-datepicker-footer {
@@ -2630,7 +2645,14 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-root .tempo-batch [role="status"] { color: var(--text-warning); }
 .tempo-root .tempo-batch input { min-width: 0; max-width: 100%; }
 .tempo-root .tempo-batch div > input { flex: 1 1 90px; }
-.tempo-root .tempo-batch button {
+.tempo-root .tempo-batch .tempo-datepicker-wrapper { width: 140px; }
+/* The bar scrolls when it is tall, which would clip its open calendar. */
+.tempo-root .tempo-batch:has(.tempo-datepicker-wrapper.is-open) {
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+}
+.tempo-root .tempo-batch button:where(:not([class*="tempo-datepicker-"])) {
   font-size: inherit;
   padding-inline: 8px;
   min-height: 30px;
@@ -2638,7 +2660,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   border-radius: 6px;
   box-shadow: var(--tempo-shadow-button);
 }
-.tempo-root .tempo-batch button:not(.mod-cta):not([aria-pressed="true"]) {
+.tempo-root .tempo-batch button:where(:not([class*="tempo-datepicker-"])):not(.mod-cta):not([aria-pressed="true"]) {
   color: var(--text-normal);
   background: var(--tempo-control-bg);
 }
@@ -2648,7 +2670,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   background: var(--interactive-accent);
 }
 .tempo-root .tempo-batch button:disabled { opacity: .5; }
-.is-mobile .tempo-root .tempo-batch button { min-height: 36px; }
+.is-mobile .tempo-root .tempo-batch button:not(.tempo-datepicker-popover *) { min-height: 36px; }
 .tempo-root .tempo-batch-box { font-size: 18px; color: var(--interactive-accent); }
 .tempo-root .tempo-task-row[role="checkbox"] :is(.tempo-label-chip, .tempo-linear-link) { pointer-events: none; }
 .tempo-root .tempo-task-row[aria-disabled="true"] { opacity: .5; }
@@ -2781,9 +2803,105 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   color: var(--text-muted);
 }
 .tempo-start-time label { cursor: pointer; }
-.tempo-start-time input[type="time"] {
-  max-width: 100%;
+
+/* Time field: the date field's box around a typed time, and its panel of hours and five-minute steps. */
+.tempo-timepicker {
+  position: relative;
+  flex: 0 0 auto;
+  width: 104px;
+}
+.tempo-timepicker-icon {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.tempo-root .tempo-timepicker input.tempo-time-input {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0 8px 0 28px;
+  border: 1px solid var(--tempo-ui-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-normal) 5%, transparent);
+  box-shadow: inset 0 1px 0 var(--tempo-glass-rim);
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.tempo-root .tempo-timepicker.is-clearable input.tempo-time-input { padding-right: 32px; }
+.tempo-root .tempo-timepicker input.tempo-time-input::placeholder { color: var(--text-muted); }
+.tempo-root .tempo-timepicker input.tempo-time-input:hover {
+  border-color: color-mix(in srgb, var(--tempo-ui-accent) 50%, var(--tempo-ui-border));
+  background: color-mix(in srgb, var(--text-normal) 8%, transparent);
+}
+.tempo-root .tempo-timepicker input.tempo-time-input:focus {
+  border-color: var(--tempo-ui-accent);
+  outline: 2px solid var(--tempo-ui-accent);
+  outline-offset: 1px;
+}
+.tempo-root .tempo-timepicker input.tempo-time-input[aria-invalid="true"] {
+  border-color: #e5484d;
+  outline-color: #e5484d;
+}
+.is-mobile .tempo-root .tempo-timepicker { width: 128px; }
+.is-mobile .tempo-root .tempo-timepicker input.tempo-time-input { height: 36px; font-size: 16px; }
+
+/* The box has its own clock: Android's stays clickable over the whole field, but takes no room. */
+.tempo-timepicker input.tempo-time-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+}
+.tempo-timepicker input.tempo-time-input::-webkit-date-and-time-value { text-align: left; }
+
+.tempo-timepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+}
+.tempo-timepicker-grid.is-minutes {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tempo-ui-border);
+}
+.tempo-root button.tempo-timepicker-cell {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.tempo-root button.tempo-timepicker-cell:hover { background: color-mix(in srgb, var(--text-normal) 10%, transparent); }
+.tempo-root button.tempo-timepicker-cell:focus-visible {
+  outline: 2px solid var(--tempo-ui-accent);
+  outline-offset: -2px;
+}
+.tempo-root button.tempo-timepicker-cell.is-selected {
+  background: var(--tempo-ui-accent);
+  color: var(--text-on-accent, #fff);
+  font-weight: 600;
 }
 
 .tempo-window-footer {
@@ -3793,10 +3911,24 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   min-width: 0;
 }
 
-.tempo-block-input {
-  height: 26px;
-  font-size: 13px;
-  padding: 0 6px;
+.tempo-block-form .tempo-datepicker-wrapper { width: 124px; }
+.tempo-root input.tempo-block-input {
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--tempo-ui-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-normal) 5%, transparent);
+  box-shadow: inset 0 1px 0 var(--tempo-glass-rim);
+  color: var(--text-normal);
+  font-family: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.tempo-root input.tempo-block-input:focus {
+  border-color: var(--tempo-ui-accent);
+  outline: 2px solid var(--tempo-ui-accent);
+  outline-offset: 1px;
 }
 
 .tempo-block-minutes {

@@ -2173,21 +2173,6 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   color: var(--text-faint);
 }
 
-.tempo-add-subtask-input {
-  all: unset;
-  box-sizing: border-box;
-  width: 100%;
-  border-bottom: 1px dashed var(--tempo-ui-border);
-  padding: 5px 2px;
-  color: var(--text-normal);
-  font-size: 12px;
-  transition: border-color 0.15s ease;
-}
-
-.tempo-add-subtask-input:focus {
-  border-bottom-color: var(--tempo-ui-accent);
-}
-
 /* Sidebar Group Header & Add Button */
 .tempo-sidebar-group-header {
   display: flex !important;
@@ -2653,34 +2638,22 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   overflow: visible;
 }
 .tempo-root .tempo-batch button:where(:not([class*="tempo-datepicker-"])) {
-  font-size: inherit;
-  padding-inline: 8px;
-  min-height: 30px;
-  border: 0;
-  border-radius: 6px;
-  box-shadow: var(--tempo-shadow-button);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 0 10px;
 }
-.tempo-root .tempo-batch button:where(:not([class*="tempo-datepicker-"])):not(.mod-cta):not([aria-pressed="true"]) {
-  color: var(--text-normal);
-  background: var(--tempo-control-bg);
+/* One height for everything on the bar, the same as the buttons in the list header above it. */
+.tempo-root .tempo-batch :is(button:where(:not([class*="tempo-datepicker-"])), .tempo-datepicker-trigger, select, input) {
+  height: 26px;
+  min-height: 0;
+  box-sizing: border-box;
 }
-.tempo-root .tempo-batch button.mod-cta,
-.tempo-root .tempo-batch button[aria-pressed="true"] {
-  color: var(--text-on-accent);
-  background: var(--interactive-accent);
-}
+.tempo-root .tempo-batch :is(.tempo-datepicker-trigger, select, input) { padding-block: 0; font-size: 12px; }
 .tempo-root .tempo-batch button:disabled { opacity: .5; }
-.is-mobile .tempo-root .tempo-batch button:not(.tempo-datepicker-popover *) { min-height: 36px; }
-.tempo-root .tempo-batch-box { font-size: 18px; color: var(--interactive-accent); }
+.is-mobile .tempo-root .tempo-batch :is(button, select, input):not(.tempo-datepicker-popover *) { min-height: 36px; }
 .tempo-root .tempo-task-row[role="checkbox"] :is(.tempo-label-chip, .tempo-linear-link) { pointer-events: none; }
 .tempo-root .tempo-task-row[aria-disabled="true"] { opacity: .5; }
 
-/* 次要按钮的底色规则写在后面且带 !important，这里要更高的优先级，悬停时也保持按下态。 */
-.tempo-root button.tempo-card-header-btn.tempo-important[aria-pressed="true"],
-.tempo-root button.tempo-card-header-btn.tempo-important[aria-pressed="true"]:not(:disabled):hover {
-  color: var(--text-on-accent) !important;
-  background-color: var(--interactive-accent) !important;
-}
 .tempo-root .tempo-important-hidden {
   font-size: var(--font-ui-smaller);
   color: var(--text-faint);
@@ -4054,6 +4027,15 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   color: var(--text-error, #f87171);
 }
 
+/* Inside the inspector they share the fields' translucent fill: on a translucent window the
+   opaque page colour stood out as white blocks between the fields. */
+.tempo-root .tempo-inspector-body button.tempo-action-btn:not(.mod-cta) {
+  border: 1px solid var(--tempo-ui-border) !important;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--text-normal) 5%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--tempo-glass-rim) !important;
+}
+
 /* Primary buttons: ink fill, like Pulse. */
 .tempo-root button.tempo-btn-primary {
   border: 0 !important;
@@ -4074,6 +4056,9 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
     background-color: var(--tempo-control-hover) !important;
     color: var(--text-normal);
     transform: none;
+  }
+  .tempo-root .tempo-inspector-body button.tempo-action-btn:not(.mod-cta):not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--text-normal) 8%, transparent) !important;
   }
   .tempo-root button.tempo-btn-primary:not(:disabled):hover {
     background-color: color-mix(in srgb, var(--text-normal) 88%, var(--background-primary)) !important;
@@ -5613,6 +5598,14 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   color: var(--text-muted);
 }
 
+/* Compact groups set their own heights; the shared 34px minimum would override them.
+   Touch devices keep that minimum. */
+:where(body:not(.is-mobile)) .tempo-root :is(.tempo-schedule-modes, .tempo-schedule-lengths, .tempo-schedule-conflict) button.tempo-action-btn {
+  min-height: 0;
+}
+/* With its 2px track, the list / schedule switch is as tall as the button beside it. */
+.tempo-root .tempo-calendar-header-actions button.tempo-action-btn { height: 22px; }
+
 .tempo-root .tempo-calendar-month-header button.tempo-action-btn {
   width: 36px;
   height: 34px;
@@ -7102,4 +7095,110 @@ body.theme-dark .tempo-root {
 @media (prefers-reduced-motion: reduce) {
   .tempo-root button.tempo-sow-btn .tempo-sow-bag,
   .tempo-root button.tempo-sow-btn .tempo-sow-seed { animation: none !important; transform: none !important; }
+}
+
+/* ==========================================================================
+   Page-level buttons and switches: separate chips with an accent-filled selection, matching
+   Pulse. Dialog and settings switches keep their track. Heights stay with each group above.
+   ========================================================================== */
+.tempo-root {
+  --tempo-chip-border: color-mix(in srgb, var(--text-normal) 15%, transparent);
+  --tempo-chip-shadow: inset 0 1px 0 var(--tempo-glass-rim), 0 1px 2px rgb(0 0 0 / .06);
+  --tempo-chip-on-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .06);
+}
+.tempo-root :is(.tempo-review-switch, .tempo-review-metric-switch, .tempo-schedule-modes, .tempo-nav-pills) {
+  gap: 6px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.tempo-root .tempo-schedule-pools { gap: 4px; }
+/* Buttons beside each other in a header: one gap and one text size, whichever group they come from. */
+.tempo-root :is(.tempo-calendar-header-actions, .tempo-review .tempo-card-header-actions, .tempo-review-controls) { gap: 6px; }
+.tempo-root.tempo-root :is(
+  button.tempo-card-header-btn.is-secondary,
+  .tempo-review button:is(.tempo-review-copy-btn, .tempo-ltl-pick-toggle),
+  .tempo-review .tempo-review-switch button,
+  .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn
+) { font-size: 11.5px; }
+.tempo-root.tempo-root :is(
+  .tempo-review button:is(.tempo-review-copy-btn, .tempo-ltl-pick-toggle),
+  .tempo-review .tempo-review-switch button,
+  .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn
+):not([aria-pressed="true"]) { font-weight: 550; }
+.tempo-root .tempo-review .tempo-review-switch,
+.tempo-root .tempo-review .tempo-review-switch button,
+.tempo-root .tempo-review button:is(.tempo-review-copy-btn, .tempo-review-nav-btn) { height: 26px; }
+/* The shared 34px minimum would lift these above the switches beside them. */
+body:not(.is-mobile) .tempo-root .tempo-review button:is(.tempo-review-copy-btn, .tempo-review-nav-btn) { min-width: 0; min-height: 0; }
+.is-mobile .tempo-root .tempo-review .tempo-review-switch,
+.is-mobile .tempo-root .tempo-review button:is(.tempo-review-copy-btn, .tempo-review-nav-btn, .tempo-ltl-pick-toggle),
+.is-mobile .tempo-root .tempo-review .tempo-review-switch button { height: 34px; }
+.tempo-root .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn { height: 26px; }
+/* Narrow desktop panes need no touch target; as separate chips the 44px minimum towers over the header. */
+body:not(.is-mobile) .tempo-root .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn { min-width: 0; min-height: 0; }
+
+.tempo-root.tempo-root :is(
+  button.tempo-card-header-btn.is-secondary,
+  button.tempo-process-inbox-btn,
+  .tempo-batch button:not([class*="tempo-datepicker-"]),
+  button:is(.tempo-review-copy-btn, .tempo-review-nav-btn, .tempo-ltl-pick-toggle),
+  .tempo-review-switch button,
+  .tempo-review-metric-switch button,
+  .tempo-review-scope-tabs button,
+  .tempo-schedule-modes button.tempo-action-btn,
+  .tempo-quick-filters button[aria-pressed],
+  .tempo-nav-pills .tempo-pill-btn
+) {
+  border: 1px solid var(--tempo-chip-border) !important;
+  border-radius: 8px !important;
+  background: var(--tempo-control-bg) !important;
+  box-shadow: var(--tempo-chip-shadow) !important;
+  color: var(--text-normal) !important;
+}
+@media (hover: hover) {
+  .tempo-root.tempo-root :is(
+    button.tempo-card-header-btn.is-secondary,
+    button.tempo-process-inbox-btn,
+    .tempo-batch button:not([class*="tempo-datepicker-"]),
+    button:is(.tempo-review-copy-btn, .tempo-review-nav-btn, .tempo-ltl-pick-toggle),
+    .tempo-review-switch button,
+    .tempo-review-metric-switch button,
+    .tempo-review-scope-tabs button,
+    .tempo-schedule-modes button.tempo-action-btn,
+    .tempo-quick-filters button[aria-pressed],
+    .tempo-nav-pills .tempo-pill-btn
+  ):where(:not(:disabled)):hover {
+    background: var(--tempo-control-hover) !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+.tempo-root.tempo-root :is(
+  button.tempo-important[aria-pressed="true"],
+  .tempo-batch button:is(.mod-cta, [aria-pressed="true"]),
+  .tempo-review-switch button[aria-pressed="true"],
+  .tempo-review-metric-switch button[aria-pressed="true"],
+  .tempo-review-scope-tabs button[aria-selected="true"],
+  .tempo-schedule-modes button.tempo-action-btn[aria-pressed="true"],
+  .tempo-quick-filters button[aria-pressed="true"],
+  .tempo-nav-pills .tempo-pill-btn.is-active
+) {
+  border-color: transparent !important;
+  background: var(--tempo-ui-accent) !important;
+  box-shadow: var(--tempo-chip-on-shadow) !important;
+  color: var(--text-on-accent, #fff) !important;
+  font-weight: 600;
+}
+.tempo-root :is(.tempo-review-scope-tabs button[aria-selected="true"], .tempo-nav-pills .tempo-pill-btn.is-active) :is(small, .tempo-pill-count) {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
+}
+/* A narrow Review has no room for the switch and the actions on one line. The range is in the heading below. */
+.tempo-root .tempo-review .tempo-review-switch button { flex-shrink: 0; white-space: nowrap; }
+@container tempo-pane (max-width: 560px) {
+  .tempo-root .tempo-review > .tempo-card-header { height: auto; min-height: 48px; flex-wrap: wrap; gap: 7px 12px; padding-block: 7px; }
+  .tempo-root .tempo-review > .tempo-card-header .tempo-card-header-left { flex: 1 0 auto; }
+  .tempo-root .tempo-review > .tempo-card-header .tempo-card-subtitle { display: none; }
 }

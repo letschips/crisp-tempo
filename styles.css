@@ -5827,6 +5827,46 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 }
 .has-sticker .tempo-calendar-ring { inset: -11px; width: 50px; height: 50px; }
 .has-sticker .tempo-calendar-ring path { stroke-width: 1.05; }
+/* The day beside the pad is written on the same paper: a pencil rule under the date, no box around it. */
+.tempo-agenda-time { display: none; }
+.tempo-calendar-agenda .tempo-calendar-agenda-heading { position: relative; border-bottom: 0; }
+.tempo-calendar-agenda-heading .tempo-pad-rule { position: absolute; inset: auto 0 0; margin: 0; --tempo-pad-pencil: color-mix(in srgb, var(--text-normal) 52%, transparent); }
+.tempo-calendar-events .tempo-group-header::before { display: none; }
+@container tempo-calendar (min-width: 660px) {
+  .tempo-calendar-body:not(.is-scheduling) {
+    flex: 1;
+    /* Its height sets how tall the pad's weeks are. */
+    container: tempo-calendar-page / size;
+    grid-template-columns: clamp(294px, 46%, 620px) minmax(0, 1fr);
+    gap: clamp(20px, 3.4cqi, 44px);
+  }
+  .tempo-calendar-body:not(.is-scheduling) .tempo-calendar-agenda { min-height: 0; padding: 13px 0 0; border: 0; }
+  /* Six weeks' worth, so a longer month makes the pad longer and not its days smaller. */
+  .tempo-root .is-pad button.tempo-calendar-day { height: clamp(54px, (100cqh - 176px) / 6, 80px); }
+}
+/* Two columns with little room: the title comes before the estimate, which the task itself shows. */
+@container tempo-calendar (min-width: 660px) and (max-width: 899px) {
+  .tempo-calendar-agenda .tempo-row-estimate { display: none; }
+}
+@container tempo-calendar (min-width: 900px) {
+  .is-pad .tempo-calendar-month-header h2 { font-size: 30px; }
+  .is-pad .tempo-calendar-month-header { margin-bottom: 10px; }
+  .is-pad .tempo-calendar-weekday { font-size: 12px; }
+  .is-pad .tempo-calendar-day > * { zoom: 1.22; }
+  /* Room for the enlarged number and its lines; squeezed, numbers with lines would sit higher than the rest. */
+  .is-pad .tempo-calendar-day > .tempo-calendar-number { flex: none; }
+  .tempo-root .is-pad button.tempo-calendar-day { height: clamp(60px, (100cqh - 176px) / 6, 80px); }
+  .tempo-calendar-agenda .tempo-calendar-agenda-title { font-size: 24px; }
+  .tempo-calendar-agenda .tempo-calendar-agenda-title span { font-size: 14px; }
+  .tempo-calendar-agenda .tempo-calendar-agenda-heading { min-height: 52px; padding-bottom: 14px; margin-bottom: 8px; }
+  /* Times in one column, for events and tasks alike. */
+  .tempo-agenda-time,
+  .tempo-calendar-agenda .tempo-event-time { display: block; flex: none; order: -1; width: 88px; min-width: 0; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tempo-agenda-time.is-past { color: var(--text-warning, #d99a2b); }
+  .tempo-calendar-agenda .is-in-column { display: none; }
+  .tempo-calendar-agenda .tempo-event-row { min-height: 38px; }
+  .tempo-calendar-agenda .tempo-event-bar { align-self: center; height: 18px; margin-inline: 6px; }
+}
 .tempo-sticker-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, 46px);

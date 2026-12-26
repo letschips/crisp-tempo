@@ -1006,6 +1006,128 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   content: "→ ";
 }
 
+/* Waiting for another task: quieter, and it says which one. The next step gives way to it. */
+.tempo-task-row.is-blocked .tempo-task-title { color: var(--text-muted); }
+.tempo-task-wait { margin-left: 8px; color: var(--text-faint); font-size: 12px; }
+.tempo-task-wait.is-early { color: var(--tempo-text-warning, var(--text-warning, #d99a2b)); }
+.tempo-root button.tempo-move-later {
+  all: unset;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: var(--tempo-text-warning, var(--text-warning, #d99a2b));
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tempo-root button.tempo-move-later:hover { background: rgba(217, 154, 43, .14); }
+.tempo-root button.tempo-move-later:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* ---------- Which task comes after which, left of a project's tasks ---------- */
+.tempo-chain-rows { position: relative; }
+.tempo-chain { position: absolute; inset: 0; pointer-events: none; }
+.tempo-chain svg { position: absolute; inset: 0 auto auto 0; overflow: visible; }
+.tempo-chain-line {
+  fill: none;
+  stroke: var(--tempo-ui-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tempo-chain-link.is-early .tempo-chain-line { stroke: #d99a2b; }
+.tempo-chain-link.is-over .tempo-chain-line { stroke: var(--text-faint); opacity: .6; }
+.tempo-chain-grab { fill: none; stroke: transparent; stroke-width: 10; pointer-events: stroke; cursor: grab; }
+.tempo-chain-link:hover .tempo-chain-line { stroke-width: 2.4; }
+/* Pointing at a linked task: what is not part of its chain steps back. The delay keeps a passing pointer quiet. */
+.tempo-chain-rows .tempo-task-row { transition: background-color .1s ease, opacity .16s ease; }
+.tempo-chain-link, .tempo-chain-dot { transition: opacity .16s ease; }
+.tempo-chain-rows .tempo-task-row[data-aside], .tempo-chain-link.is-aside, .tempo-chain-dot.is-aside { opacity: .4; transition-delay: .12s; }
+.tempo-chain-link.is-new .tempo-chain-line { stroke-dasharray: 1; animation: tempo-chain-draw .32s ease-out; }
+@keyframes tempo-chain-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tempo-chain-link.is-new .tempo-chain-line { animation: none; }
+  .tempo-chain-rows .tempo-task-row, .tempo-chain-link, .tempo-chain-dot { transition: none; }
+}
+.tempo-chain-dot {
+  position: absolute;
+  /* Reaches less to the left, where the lines run past. */
+  width: 14px;
+  height: 22px;
+  margin-left: -5px;
+  transform: translateY(-50%);
+}
+.tempo-chain-dot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 5px;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--text-faint);
+  border-radius: 50%;
+  background: var(--background-primary);
+  transform: translate(-50%, -50%);
+  opacity: .35;
+  transition: opacity .15s ease, border-color .15s ease;
+}
+.tempo-chain-dot.is-linked::before { border-color: var(--tempo-ui-accent); opacity: 1; }
+.tempo-chain.is-interactive .tempo-chain-dot { pointer-events: auto; cursor: crosshair; }
+.tempo-chain-rows:hover .tempo-chain-dot::before { opacity: 1; }
+.tempo-chain.is-interactive .tempo-chain-dot:hover::before { border-color: var(--tempo-ui-accent); background: var(--tempo-ui-accent); }
+.tempo-chain.is-dragging { pointer-events: auto; cursor: grabbing; z-index: 5; }
+.tempo-chain.is-dragging :is(.tempo-chain-grab, .tempo-chain-dot) { pointer-events: none; }
+.tempo-chain-target {
+  position: absolute;
+  right: 0;
+  border: 1.5px solid var(--tempo-ui-accent);
+  border-radius: 8px;
+}
+.tempo-chain-target.is-refused { border-color: var(--text-faint); border-style: dashed; }
+.tempo-chain-hint {
+  position: absolute;
+  max-width: 260px;
+  padding: 3px 8px;
+  overflow: hidden;
+  border: 1px solid var(--tempo-ui-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+  color: var(--text-normal);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tempo-chain-hint.is-refused { color: var(--text-muted); }
+
+.tempo-before-field { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.tempo-before-item { display: flex; align-items: center; min-width: 0; }
+.tempo-root .tempo-before-field button {
+  height: 26px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: 12px;
+  cursor: pointer;
+}
+.tempo-root .tempo-before-field .tempo-before-open {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tempo-root .tempo-before-field .tempo-before-remove { display: inline-flex; flex: none; align-items: center; color: var(--text-faint); }
+.tempo-root .tempo-before-field button:hover { color: var(--tempo-ui-accent); }
+.tempo-before-item.is-over .tempo-before-open { color: var(--text-faint); text-decoration: line-through; }
+.is-mobile .tempo-root .tempo-before-field button { height: 36px; min-width: 36px; }
+
 .tempo-row-focus {
   flex-shrink: 0;
   padding: 1px 6px;
@@ -2586,17 +2708,22 @@ small.tempo-property-label {
   max-height: 50%;
   flex-shrink: 0;
 }
-.tempo-root .tempo-batch > div {
+.tempo-root .tempo-batch > div,
+.tempo-root .tempo-batch-actions {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
   align-items: center;
 }
 .tempo-root .tempo-batch strong { margin-inline-end: auto; }
+/* On a phone the actions take a line of their own under the count. */
+.is-mobile .tempo-root .tempo-batch-actions { order: 1; flex: 0 0 100%; }
 .tempo-root .tempo-batch [role="status"] { color: var(--text-warning); }
 .tempo-root .tempo-batch input { min-width: 0; max-width: 100%; }
 .tempo-root .tempo-batch div > input { flex: 1 1 90px; }
 .tempo-root .tempo-batch .tempo-datepicker-wrapper { width: 140px; }
+.tempo-root .tempo-batch select { width: auto; max-width: 100%; line-height: 24px; text-overflow: ellipsis; }
+.is-mobile .tempo-root .tempo-batch select { line-height: 34px; }
 /* The bar scrolls when it is tall, which would clip its open calendar. */
 .tempo-root .tempo-batch:has(.tempo-datepicker-wrapper.is-open) {
   position: relative;
@@ -4188,7 +4315,7 @@ small.tempo-property-label {
   white-space: nowrap;
 }
 
-.tempo-root button.tempo-toast-undo {
+.tempo-root button:is(.tempo-toast-undo, .tempo-toast-plan) {
   all: unset;
   box-sizing: border-box;
   cursor: pointer;
@@ -4201,11 +4328,11 @@ small.tempo-property-label {
   transition: background-color var(--tempo-dur-hover, 150ms) var(--tempo-ease-out, ease-out);
 }
 
-.tempo-root button.tempo-toast-undo:hover {
+.tempo-root button:is(.tempo-toast-undo, .tempo-toast-plan):hover {
   background: color-mix(in srgb, var(--background-primary) 26%, transparent);
 }
 
-.tempo-root button.tempo-toast-undo:focus-visible {
+.tempo-root button:is(.tempo-toast-undo, .tempo-toast-plan):focus-visible {
   outline: 2px solid var(--background-primary);
   outline-offset: 1px;
 }
@@ -4216,6 +4343,13 @@ small.tempo-property-label {
   font-family: var(--font-monospace);
   font-size: 11.5px;
   opacity: 0.6;
+}
+
+.is-mobile .tempo-root .tempo-toast-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
 }
 
 .is-mobile .tempo-root .tempo-toast-key {

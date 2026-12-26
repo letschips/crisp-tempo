@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.80.0] - 2026-12-26
+
+### Added
+
+- 快速录入能识别时间段：「每天下午2-3点 写作」会填好开始时间 14:00 和预估 60 分钟，也认「14:00-15:30」「下午两点到三点半」。
+
 ## [0.79.0] - 2026-12-26
 
 ### Added

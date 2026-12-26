@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.79.0] - 2026-12-26
+
+### Added
+
+- 日历显示重复任务的后续各期：列表、月历和排程里用淡色预览，当前这期没完成也能看到。预览不计数，点开是当前这期。
+
 ## [0.78.1] - 2026-12-26
 
 ### Fixed

@@ -5982,7 +5982,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 }
 .tempo-schedule-pools { flex-wrap: nowrap; width: fit-content; max-width: 100%; margin-bottom: 10px; }
 .tempo-root .tempo-schedule-pools button.tempo-action-btn { flex: 1 1 auto; width: auto; height: 26px; padding: 0 8px; font-size: 12px; white-space: nowrap; }
-.tempo-schedule-pending-list { position: relative; display: flex; gap: 8px; margin: -3px; padding: 3px 3px 6px; overflow-x: auto; scrollbar-width: none; }
+.tempo-schedule-pending-list { position: relative; display: flex; gap: 8px; margin: -3px; padding: 3px 3px 6px; overflow-x: auto; scrollbar-width: thin; }
 .tempo-root button.tempo-schedule-pending-task {
   display: grid;
   flex: none;

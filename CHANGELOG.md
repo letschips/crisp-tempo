@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.80.1] - 2026-12-26
+
+### Fixed
+
+- 重复任务完成或跳过后，下一期会留在原来的周期；日期超出这个周期时，自动进入那天所在的周期。
+
 ## [0.80.0] - 2026-12-26
 
 ### Added

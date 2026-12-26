@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.78.1] - 2026-12-26
+
+### Fixed
+
+- 浅色外观下，逾期、即将到期、已过时间和侧栏选中项的文字太淡，现在更清楚。
+
 ## [0.78.0] - 2026-12-26
 
 ### Changed

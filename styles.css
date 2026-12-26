@@ -26,6 +26,10 @@
   --tempo-ui-accent: var(--interactive-accent, #5363cb);
   /* Was used in eight rules but never defined, so those hovers and tracks drew nothing. */
   --tempo-ui-hover: color-mix(in srgb, var(--text-normal) 6%, transparent);
+  /* Status colours as small text: leaning towards the body text keeps the hue and stays readable on light papers. */
+  --tempo-text-accent: color-mix(in oklab, var(--tempo-ui-accent) 65%, var(--text-normal));
+  --tempo-text-warning: color-mix(in oklab, var(--text-warning, #d99a2b) 50%, var(--text-normal));
+  --tempo-text-error: color-mix(in oklab, var(--text-error, #f87171) 55%, var(--text-normal));
   --tempo-glass-rim: rgba(255, 255, 255, 0.65);
   --tempo-card-bg: var(--background-secondary);
   --tempo-card-border: var(--background-modifier-border);
@@ -588,7 +592,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 
 .tempo-nav-item.is-active {
   background-color: color-mix(in srgb, var(--tempo-ui-accent) 15%, transparent);
-  color: var(--tempo-ui-accent);
+  color: var(--tempo-text-accent, var(--tempo-ui-accent));
   font-weight: 600;
   border-color: color-mix(in srgb, var(--tempo-ui-accent) 30%, transparent);
 }
@@ -1033,7 +1037,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 }
 
 .tempo-row-estimate.is-over {
-  color: var(--text-warning, #d99a2b);
+  color: var(--tempo-text-warning, var(--text-warning, #d99a2b));
 }
 
 .tempo-start-tag {
@@ -1058,19 +1062,19 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
 .tempo-task-row .tempo-subtask-badge { flex-shrink: 0 !important; overflow: visible !important; }
 
 .tempo-date-tag.is-today {
-  color: var(--tempo-ui-accent);
+  color: var(--tempo-text-accent, var(--tempo-ui-accent));
   font-weight: 500;
 }
 
 .tempo-date-tag.is-overdue {
-  color: var(--text-error, #f87171);
+  color: var(--tempo-text-error, var(--text-error, #f87171));
   font-weight: 600;
   background-color: rgba(248, 113, 113, 0.12);
 }
 
 .tempo-date-tag.is-due-soon,
 .tempo-date-tag.is-past {
-  color: var(--text-warning, #d99a2b);
+  color: var(--tempo-text-warning, var(--text-warning, #d99a2b));
   font-weight: 500;
   background-color: rgba(217, 154, 43, 0.12);
 }
@@ -1683,7 +1687,7 @@ small.tempo-property-label {
 }
 
 .tempo-capacity-over {
-  color: var(--text-warning, #d99a2b);
+  color: var(--tempo-text-warning, var(--text-warning, #d99a2b));
   font-weight: 600;
 }
 
@@ -3801,7 +3805,7 @@ small.tempo-property-label {
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
-  color: var(--text-warning, #d99a2b);
+  color: var(--tempo-text-warning, var(--text-warning, #d99a2b));
 }
 
 .tempo-root button.tempo-event-row.is-task {
@@ -5862,7 +5866,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
   /* Times in one column, for events and tasks alike. */
   .tempo-agenda-time,
   .tempo-calendar-agenda .tempo-event-time { display: block; flex: none; order: -1; width: 88px; min-width: 0; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .tempo-agenda-time.is-past { color: var(--text-warning, #d99a2b); }
+  .tempo-agenda-time.is-past { color: var(--tempo-text-warning, var(--text-warning, #d99a2b)); }
   .tempo-calendar-agenda .is-in-column { display: none; }
   .tempo-calendar-agenda .tempo-event-row { min-height: 38px; }
   .tempo-calendar-agenda .tempo-event-bar { align-self: center; height: 18px; margin-inline: 6px; }

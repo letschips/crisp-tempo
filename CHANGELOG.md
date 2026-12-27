@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.84.0] - 2026-12-27
+
+### Added
+
+- 删除重复任务时可以选「仅删除本期」或「删除所有重复」。仅删除本期会接着排出下一期，关联的提醒也跟到下一期；已完成的记录都保留，两种都能撤销。
+
 ## [0.83.0] - 2026-12-26
 
 ### Added

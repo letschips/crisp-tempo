@@ -3614,6 +3614,17 @@ small.tempo-property-label {
   color: var(--text-error, #f87171);
 }
 
+.tempo-delete-repeat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tempo-delete-repeat .tempo-action-btn {
+  width: 100%;
+  justify-content: center;
+}
+
 .tempo-pill-icon {
   display: inline-flex;
   align-items: center;

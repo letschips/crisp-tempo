@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.88.1] - 2026-12-29
+
+### Fixed
+
+- 排程里拖动 30 分钟以内的任务时，预览和冲突提示的时间不再被裁掉；周视图里先显示开始时间，标题放不下时省略。
+
 ## [0.88.0] - 2026-12-29
 
 ### Added

@@ -6537,6 +6537,7 @@ body:not(.is-mobile) .tempo-root .tempo-undo-btn {
 .tempo-root .tempo-schedule-event.is-short { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding-block: 0; }
 .tempo-schedule-event.is-short .tempo-schedule-event-title { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 .tempo-schedule-event.is-short small { flex: 0 9 auto; }
+.tempo-schedule-event.is-short.is-draft small { flex: none; }
 .is-free .tempo-schedule-sketch .tempo-sketch-wash { fill: color-mix(in oklab, var(--tempo-sketch) 9%, color-mix(in srgb, var(--tempo-schedule-solid) 92%, transparent)); }
 /* Only a time in Tempo so far: it also still waits among the unscheduled tasks. */
 .is-planned .tempo-sketch-pencil { stroke-dasharray: 6 4; }

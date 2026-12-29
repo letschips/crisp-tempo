@@ -688,6 +688,21 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   flex-shrink: 0;
 }
 
+.tempo-project-header .tempo-card-title {
+  display: block;
+  flex-shrink: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container tempo-pane (max-width: 560px) {
+  .tempo-project-header { height: auto; flex-wrap: wrap; gap: 7px; padding-block: 8px; }
+  .tempo-project-header .tempo-card-header-left { flex: 1 0 100%; }
+  .tempo-project-header .tempo-card-header-actions { margin-left: auto; flex-wrap: wrap; }
+}
+
 .tempo-card-subtitle {
   font-size: 12px;
   color: var(--text-muted);

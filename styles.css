@@ -7617,3 +7617,115 @@ body:not(.is-mobile) .tempo-root .tempo-calendar-header-actions .tempo-schedule-
   .tempo-root .tempo-review > .tempo-card-header .tempo-card-header-left { flex: 1 0 auto; }
   .tempo-root .tempo-review > .tempo-card-header .tempo-card-subtitle { display: none; }
 }
+
+/* ==========================================================================
+   Deadlines: today, this week and this month as lines that time uses up
+   ========================================================================== */
+.tempo-deadlines {
+  --tempo-deadline-red: color-mix(in oklab, var(--color-red, #e5484d) 74%, var(--tempo-lead));
+  --tempo-deadline-paper: color-mix(in srgb, var(--text-normal) 2%, var(--background-primary));
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+  padding: 18px clamp(14px, 3cqi, 32px) 24px;
+  overflow-y: auto;
+}
+.theme-dark .tempo-deadlines { --tempo-deadline-paper: color-mix(in srgb, var(--text-normal) 9%, var(--background-primary)); }
+.tempo-deadlines > section { flex: none; min-width: 0; }
+.tempo-deadline-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tempo-deadlines h2 { margin: 0; color: var(--text-normal); font-size: 15px; font-weight: 620; line-height: 1.4; }
+.tempo-deadline-heading > span { color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tempo-deadline-load { flex: 1; min-width: 0; margin: 0; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tempo-deadlines.is-narrow .tempo-deadline-load { order: 1; flex-basis: 100%; margin-top: -8px; }
+.tempo-deadline-load.is-short { color: var(--tempo-deadline-red); }
+.tempo-deadline-work { fill: color-mix(in srgb, var(--tempo-sketch, var(--tempo-ui-accent)) 16%, transparent); stroke: color-mix(in srgb, var(--tempo-sketch, var(--tempo-ui-accent)) 70%, transparent); stroke-width: 1.2; }
+.tempo-deadline-work.is-short { fill: color-mix(in srgb, var(--tempo-deadline-red) 16%, transparent); stroke: var(--tempo-deadline-red); }
+.tempo-root .tempo-deadline-ticks button { height: auto; min-height: 0; padding: 0; border: 0; border-bottom: 1px dotted color-mix(in srgb, var(--text-muted) 70%, transparent); border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; line-height: inherit; cursor: pointer; }
+.tempo-root .tempo-deadline-ticks button:hover { color: var(--text-normal); border-bottom-style: solid; }
+.tempo-root .tempo-deadline-ticks button:focus-visible { outline: 2px solid var(--tempo-ui-accent); outline-offset: 2px; }
+.is-mobile .tempo-deadline-ticks button { position: relative; }
+.is-mobile .tempo-deadline-ticks button::after { content: ""; position: absolute; inset: -8px -10px -14px; }
+.tempo-deadline-line.is-day .tempo-deadline-heading > span { color: var(--tempo-deadline-red); font-weight: 600; }
+.tempo-deadlines h2 small { margin-inline-start: 6px; color: var(--text-muted); font-size: 12px; font-weight: 450; font-variant-numeric: tabular-nums; }
+.tempo-deadline-group.is-overdue h2, .tempo-deadline-group.is-overdue h2 small { color: var(--tempo-deadline-red); }
+.tempo-deadlines h2 .tempo-deadline-hint { margin-inline-start: 10px; color: var(--text-muted); font-size: 12px; font-weight: 400; }
+
+.tempo-deadline-track { position: relative; }
+.tempo-deadline-sketch { display: block; overflow: visible; fill: none; stroke-linecap: round; pointer-events: none; }
+.tempo-deadline-axis { stroke: color-mix(in srgb, var(--text-normal) 55%, transparent); stroke-width: 1.4; }
+.tempo-deadline-gone { stroke: color-mix(in srgb, var(--text-normal) 30%, transparent); stroke-width: 1.5; }
+.tempo-deadline-now { stroke: var(--tempo-deadline-red); stroke-width: 2; }
+.tempo-deadline-stem { position: absolute; width: 1px; background: color-mix(in srgb, var(--text-normal) 24%, transparent); pointer-events: none; }
+.tempo-deadline-ticks { position: relative; height: 24px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tempo-deadline-ticks > span { position: absolute; top: 3px; transform: translateX(-50%); white-space: nowrap; }
+.tempo-deadline-ticks > .is-first { transform: none; }
+.tempo-deadline-ticks > .is-last { transform: translateX(-100%); }
+.tempo-deadline-ticks > .is-today { color: var(--tempo-deadline-red); font-weight: 650; }
+.tempo-deadline-ticks i { position: absolute; top: -8px; left: 50%; width: 5px; height: 5px; margin-inline-start: -2.5px; border-radius: 50%; background: var(--tempo-sketch, var(--tempo-ui-accent)); }
+
+.tempo-deadline-target { position: absolute; z-index: 1; inset-block: 0 20px; border-radius: 6px; background: color-mix(in srgb, var(--tempo-ui-accent) 16%, transparent); pointer-events: none; }
+.tempo-deadline-target > span { position: absolute; z-index: 3; bottom: calc(100% + 2px); inset-inline-start: 0; padding: 1px 7px; border-radius: 6px; background: var(--tempo-ui-accent); color: var(--text-on-accent, #fff); font-size: 12px; white-space: nowrap; }
+.tempo-deadline-target > .is-end { inset-inline: auto 0; }
+
+.tempo-deadline-list { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tempo-root button.tempo-deadline-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  max-width: 100%;
+  width: auto;
+  height: 22px;
+  min-height: 0;
+  padding: 0 8px 0 6px;
+  border: 1px solid color-mix(in srgb, var(--text-normal) 30%, transparent);
+  border-radius: 7px 9px 6px 8px / 8px 6px 9px 7px;
+  background: var(--tempo-deadline-paper);
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 20px;
+  user-select: none;
+}
+.tempo-root .tempo-deadline-list button.tempo-deadline-chip { height: 26px; }
+.tempo-deadline-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tempo-deadline-list .tempo-deadline-title { max-width: 240px; }
+.tempo-deadline-chip .tempo-schedule-ring { width: 13px; height: 13px; color: color-mix(in srgb, var(--text-normal) 50%, transparent); }
+.tempo-deadline-chip.is-pressing .tempo-schedule-ring { color: var(--tempo-deadline-red); }
+@media (hover: hover) {
+  .tempo-root button.tempo-deadline-chip .tempo-schedule-ring:hover { color: var(--tempo-ui-accent); }
+}
+/* A stroke through the name before the task leaves; drawn as a background, it needs no layer of its own. */
+.tempo-deadline-chip.is-finishing .tempo-deadline-title {
+  color: var(--text-muted);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 52% / 100% 1.3px;
+  animation: tempo-deadline-strike 260ms var(--tempo-ease-out);
+}
+.tempo-deadline-chip.is-finishing .tempo-ring-fill { fill: currentColor; }
+@keyframes tempo-deadline-strike { from { background-size: 0 1.3px; } }
+/* Habits stay in reach but leave the weight to real deadlines. */
+.tempo-root button.tempo-deadline-chip.is-habit { border-color: color-mix(in srgb, var(--text-normal) 13%, transparent); color: var(--text-muted); font-weight: 400; }
+.tempo-deadline-chip.is-habit .tempo-schedule-ring { color: color-mix(in srgb, var(--text-normal) 34%, transparent); }
+.tempo-deadline-turn { position: absolute; bottom: 22px; width: 0; height: 18px; border-inline-start: 1px dashed color-mix(in srgb, var(--text-normal) 40%, transparent); pointer-events: none; }
+.is-mobile .tempo-deadline-chip .tempo-schedule-ring { width: 16px; height: 16px; }
+.is-mobile button.tempo-deadline-chip .tempo-schedule-ring::after { inset: -10px -6px -10px -13px; }
+.tempo-deadline-chip small { flex: none; color: var(--text-muted); font-size: 11px; }
+.tempo-root button.tempo-deadline-chip.is-pressing:not(.is-habit) { border-color: color-mix(in srgb, var(--tempo-deadline-red) 60%, transparent); }
+.tempo-deadline-chip.is-pressing small { color: var(--tempo-deadline-red); }
+.tempo-root button.tempo-deadline-chip[aria-pressed="true"] { border-color: var(--tempo-ui-accent); box-shadow: 0 0 0 1px var(--tempo-ui-accent); }
+.tempo-root button.tempo-deadline-chip:focus-visible { outline: 2px solid var(--tempo-ui-accent); outline-offset: 1px; }
+.tempo-root button.tempo-deadline-chip.is-dragged { border-style: dashed; color: var(--text-muted); }
+.tempo-deadlines.is-dragging, .tempo-deadlines.is-dragging button { cursor: grabbing !important; }
+@media (hover: hover) {
+  .tempo-root button.tempo-deadline-chip:hover { z-index: 2; border-color: color-mix(in srgb, var(--text-normal) 55%, transparent); }
+}
+.tempo-root button.tempo-deadline-more { width: auto; height: 26px; min-height: 0; padding: 0 8px; border: 0; background: transparent; box-shadow: none; color: var(--text-muted); font-size: 12px; }
+.tempo-deadline-group.is-undated { padding-top: 16px; border-top: 1px solid var(--tempo-ui-border); }
+.tempo-deadline-group.is-undated.is-target { background: color-mix(in srgb, var(--tempo-ui-accent) 8%, transparent); }
+/* Dragging takes a mouse, so touch gets no hint about it and larger names to tap. */
+.is-mobile .tempo-deadline-hint { display: none; }
+.is-mobile .tempo-root .tempo-deadline-list button:is(.tempo-deadline-chip, .tempo-deadline-more) { height: 36px; padding-inline: 12px; font-size: 14px; }

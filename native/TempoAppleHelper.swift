@@ -132,11 +132,13 @@ func millis(_ date: Date?) -> Any {
 /// "YYYY-MM-DD" of a reminder's due date in its own components, so a date-only reminder never shifts a day.
 func dueString(_ comps: DateComponents?) -> Any {
   guard let comps else { return NSNull() }
-  if let y = comps.year, let m = comps.month, let d = comps.day {
+  if (comps.calendar?.identifier ?? .gregorian) == .gregorian, let y = comps.year, let m = comps.month, let d = comps.day {
     return String(format: "%04d-%02d-%02d", y, m, d)
   }
-  guard let date = Calendar.current.date(from: comps) else { return NSNull() }
-  let local = Calendar.current.dateComponents([.year, .month, .day], from: date)
+  var gregorian = Calendar(identifier: .gregorian)
+  gregorian.timeZone = comps.timeZone ?? comps.calendar?.timeZone ?? .current
+  guard let date = (comps.calendar ?? gregorian).date(from: comps) else { return NSNull() }
+  let local = gregorian.dateComponents([.year, .month, .day], from: date)
   return String(format: "%04d-%02d-%02d", local.year ?? 0, local.month ?? 0, local.day ?? 0)
 }
 
@@ -202,7 +204,7 @@ func recurrenceObject(_ rule: EKRecurrenceRule) -> [String: Any] {
   if let end = rule.recurrenceEnd {
     if end.occurrenceCount > 0 { o["count"] = end.occurrenceCount }
     else if let date = end.endDate {
-      let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+      let c = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
       o["endDate"] = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
   }
@@ -240,7 +242,7 @@ func recurrenceRule(_ value: Any) throws -> EKRecurrenceRule {
     guard let (y, m, d) = parseDay(day) else { throw bad }
     var c = DateComponents()
     c.year = y; c.month = m; c.day = d; c.hour = 23; c.minute = 59; c.second = 59
-    guard let date = Calendar.current.date(from: c) else { throw bad }
+    guard let date = Calendar(identifier: .gregorian).date(from: c) else { throw bad }
     end = EKRecurrenceEnd(end: date)
   }
   return EKRecurrenceRule(recurrenceWith: frequency, interval: interval, daysOfTheWeek: days,
@@ -312,8 +314,9 @@ func setDue(_ reminder: EKReminder, _ value: Any?) throws {
   guard let day = value as? String, let (y, m, d) = parseDay(day) else {
     throw HelperError(code: "bad_request", message: "due must be YYYY-MM-DD or null.")
   }
-  var comps = reminder.dueDateComponents ?? DateComponents()
-  if comps.calendar == nil { comps.calendar = Calendar(identifier: .gregorian) }
+  let old = reminder.dueDateComponents
+  var comps = DateComponents(calendar: Calendar(identifier: .gregorian), timeZone: old?.timeZone,
+                             hour: old?.hour, minute: old?.minute, second: old?.second, nanosecond: old?.nanosecond)
   comps.year = y; comps.month = m; comps.day = d
   reminder.dueDateComponents = comps
 }
@@ -336,16 +339,18 @@ func runReminders(_ request: [String: Any]) throws -> [String: Any] {
   // Finished copies of repeating items, fetched once per list.
   var finishedByList: [String: [EKReminder]] = [:]
   let since = Date().addingTimeInterval(-60 * 24 * 3600)
-  func doneOccurrences(_ r: EKReminder) -> [[String: Any]] {
+  func doneOccurrences(_ r: EKReminder, due: String, previousTitle: String?) -> [[String: Any]] {
     guard let list = r.calendar else { return [] }
     if finishedByList[list.calendarIdentifier] == nil {
       let predicate = store.predicateForCompletedReminders(withCompletionDateStarting: since, ending: nil, calendars: [list])
       finishedByList[list.calendarIdentifier] = fetchReminders(predicate)
     }
     return (finishedByList[list.calendarIdentifier] ?? [])
-      .filter { $0.title == r.title && !$0.hasRecurrenceRules && $0.calendarItemIdentifier != r.calendarItemIdentifier }
+      .filter { ($0.title == r.title || (previousTitle != nil && $0.title == previousTitle)) &&
+        !$0.hasRecurrenceRules && $0.calendarItemIdentifier != r.calendarItemIdentifier &&
+        dueString($0.dueDateComponents) as? String == due }
       .sorted { ($0.completionDate ?? .distantPast) > ($1.completionDate ?? .distantPast) }
-      .prefix(10)
+      .prefix(1)
       .map { ["due": dueString($0.dueDateComponents), "completedAt": millis($0.completionDate)] }
   }
   for item in (request["items"] as? [[String: Any]]) ?? [] {
@@ -354,7 +359,10 @@ func runReminders(_ request: [String: Any]) throws -> [String: Any] {
     if let r = findReminder(id: id, externalId: externalId, listId: item["listId"] as? String) {
       var object = reminderObject(r)
       object["requestedId"] = id ?? NSNull()
-      if r.hasRecurrenceRules { object["doneOccurrences"] = doneOccurrences(r) }
+      if r.hasRecurrenceRules, !r.isCompleted, let prior = item["previousDue"] as? String,
+         let current = object["due"] as? String, current != prior {
+        object["doneOccurrences"] = doneOccurrences(r, due: prior, previousTitle: item["previousTitle"] as? String)
+      }
       found.append(object)
     } else if let id {
       missing.append(id)

@@ -6682,6 +6682,47 @@ button .tempo-schedule-ring:hover .tempo-ring-fill { fill: color-mix(in srgb, cu
 .tempo-root button:is(.tempo-schedule-fold, .tempo-schedule-unfold):focus-visible { outline: 2px solid var(--tempo-ui-accent); outline-offset: -2px; }
 .tempo-schedule-unfold span { letter-spacing: 2px; writing-mode: vertical-rl; }
 .tempo-schedule-unfold small { padding: 1px 6px; border-radius: 9px; background: var(--tempo-ui-hover); font-size: 11px; }
+/* Three weeks beside the timeline: a row for each day, its bar as long as what is scheduled. */
+.tempo-schedule-overview {
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 8px 12px;
+  overflow: hidden auto;
+  border-inline-start: var(--tempo-hairline, 1px) solid var(--tempo-ui-border);
+  scrollbar-width: none;
+  user-select: none;
+}
+.tempo-root button.tempo-overview-day {
+  display: grid;
+  grid-template-columns: 14px 25px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 26px;
+  min-height: 0;
+  padding: 0 5px;
+  border: 1.2px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.tempo-root button.tempo-overview-day.is-week-start { margin-top: 10px; }
+.tempo-root button.tempo-overview-day:hover { background: var(--tempo-ui-hover); }
+.tempo-root button.tempo-overview-day.is-shown { border-inline-color: var(--tempo-schedule-pencil); border-radius: 0; background: color-mix(in srgb, var(--text-normal) 5%, transparent); }
+.tempo-root button.tempo-overview-day.is-first { border-top-color: var(--tempo-schedule-pencil); border-start-start-radius: 7px; border-start-end-radius: 7px; }
+.tempo-root button.tempo-overview-day.is-last { border-bottom-color: var(--tempo-schedule-pencil); border-end-start-radius: 7px; border-end-end-radius: 7px; }
+.tempo-root button.tempo-overview-day.is-over { background: color-mix(in srgb, var(--tempo-ui-accent) 20%, transparent); }
+.tempo-root button.tempo-overview-day:focus-visible { outline: 2px solid var(--tempo-ui-accent); outline-offset: -2px; }
+.tempo-overview-day small { font-size: 11px; }
+.tempo-overview-day b { color: var(--text-normal); font-size: 12px; font-weight: 550; font-variant-numeric: tabular-nums; text-align: end; }
+.tempo-overview-day[aria-current] :is(small, b) { color: var(--tempo-schedule-red); font-weight: 700; }
+.tempo-overview-day.is-past .tempo-overview-bar { opacity: .5; }
+.tempo-overview-bar > span { display: flex; gap: 1px; height: 8px; border-radius: 2px; overflow: hidden; }
+.tempo-overview-bar i { flex: 1 1 0; min-width: 1px; }
+.tempo-overview-untimed { display: flex; align-items: center; gap: 2px; font-size: 10px; font-variant-numeric: tabular-nums; }
+.tempo-overview-untimed i { flex: none; width: 7px; height: 7px; border: 1.2px solid currentColor; border-radius: 50%; }
 .tempo-schedule-dock .tempo-schedule-hint { flex: none; max-width: 60%; margin: 0 0 0 auto; }
 
 /* Here the whole page scrolls, so the timeline keeps a height of its own. */
@@ -6700,6 +6741,9 @@ button .tempo-schedule-ring:hover .tempo-ring-fill { fill: color-mix(in srgb, cu
   :is(.tempo-schedule-draft, .tempo-schedule-hint.is-result) { position: sticky; z-index: 1; bottom: -14px; padding: 10px; border-radius: 10px; background: var(--tempo-schedule-raised); box-shadow: var(--tempo-shadow-button); }
   .tempo-schedule-pending-title { white-space: normal; overflow-wrap: anywhere; }
 }
+.tempo-root .tempo-day-schedule.has-overview { grid-template-columns: 220px minmax(0, 1fr) 160px; }
+.tempo-root .tempo-day-schedule.is-week.has-overview { grid-template-columns: 196px minmax(0, 1fr) 160px; }
+.tempo-root .tempo-day-schedule.is-week.is-folded.has-overview { grid-template-columns: 38px minmax(0, 1fr) 160px; }
 @container tempo-calendar (max-width: 480px) {
   .tempo-root button.tempo-calendar-month-toggle { font-size: 24px; }
   .tempo-root .tempo-schedule-filters button { height: 44px; }

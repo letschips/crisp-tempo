@@ -7192,6 +7192,36 @@ body.theme-dark .tempo-root {
 .tempo-ltl-pick-count { color: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
 .tempo-ltl-picker-hint { color: var(--text-warning, var(--text-muted)); font-size: 11px; }
 .is-phone .tempo-root button.tempo-ltl-pick, .is-phone .tempo-root button.tempo-ltl-pick-toggle { height: 32px; }
+/* Header folded to one row: the lane names move up beside the span switch. */
+.tempo-ltl .tempo-review-heading-left[hidden] { display: none; }
+.tempo-root button.tempo-ltl-head-toggle { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 7px; background: transparent; box-shadow: none; color: var(--text-muted); cursor: pointer; }
+.tempo-root button.tempo-ltl-head-toggle:hover { background: var(--tempo-ui-hover); color: var(--text-normal); }
+.is-mobile .tempo-root button.tempo-ltl-head-toggle { width: 34px; height: 34px; }
+.tempo-ltl .tempo-review-heading > .tempo-ltl-legend { flex: 1 1 220px; flex-wrap: nowrap; min-width: 0; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.tempo-ltl .tempo-review-heading > .tempo-ltl-legend::-webkit-scrollbar { display: none; }
+.tempo-root .tempo-review-heading > .tempo-ltl-legend button.tempo-ltl-legend-item { flex: none; justify-content: center; min-height: 26px; padding: 3px 9px; }
+.tempo-review-heading > .tempo-ltl-legend :is(.tempo-ltl-legend-stats, .tempo-ltl-spark) { display: none; }
+.tempo-root button.tempo-ltl-fold[aria-pressed="true"] { border-color: var(--text-faint); background: var(--tempo-ui-hover); }
+.tempo-ltl-fill-toggle { align-self: center; }
+/* A quiet stretch: folded into one line across the lanes, or opened again at its middle. */
+.tempo-root button.tempo-ltl-gap { position: absolute; display: flex; align-items: center; justify-content: center; gap: 4px; height: 20px; min-height: 0; margin-top: -10px; padding: 0 8px; border: 0; border-radius: 6px; background: color-mix(in srgb, var(--text-normal) 5%, var(--tempo-ui-surface, var(--background-primary))); box-shadow: none; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.tempo-root button.tempo-ltl-gap[aria-expanded="true"] { background: transparent; color: var(--text-faint); }
+.tempo-root button.tempo-ltl-gap:hover { background: var(--tempo-ui-hover); color: var(--text-normal); }
+/* Labels for finished tasks that have none. */
+.tempo-ltl-bare-switch { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 11.5px; }
+.tempo-ltl-fill { margin: 0 0 12px; }
+.tempo-ltl-fill .tempo-ltl-picker-head { flex-wrap: wrap; }
+.tempo-ltl-fill .tempo-ltl-picker-note { flex-basis: 120px; }
+.tempo-ltl-fill-list { max-height: min(36vh, 280px); overflow-y: auto; scrollbar-width: thin; }
+.tempo-ltl-fill-row { display: flex; align-items: center; gap: 8px; min-height: 28px; border-radius: 6px; font-size: 12px; }
+.tempo-ltl-fill-row:hover { background: var(--tempo-ui-hover); }
+.tempo-ltl-fill-row > label { display: flex; flex: 1 1 auto; align-items: center; align-self: stretch; gap: 8px; min-width: 0; padding-left: 6px; cursor: pointer; }
+.tempo-ltl-fill-row input[type="checkbox"] { flex: none; margin: 0; }
+.tempo-root button.tempo-ltl-fill-open { flex: none; height: 24px; min-height: 0; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.tempo-root button.tempo-ltl-fill-open:hover { color: var(--text-normal); }
+.tempo-root .tempo-ltl-fill button:disabled { opacity: 0.5; cursor: default; }
+.tempo-root .tempo-ltl-fill input.tempo-ltl-fill-new { width: 120px; height: 26px; padding: 0 8px; font-size: 12px; }
+.is-phone .tempo-ltl-fill-row { min-height: 40px; }
 /* Narrow Review: the timeline drops its own frame so the cards get the width. */
 @container tempo-review (max-width: 560px) {
   .tempo-review-panel.tempo-ltl { padding: 4px 0 0; border: 0; background: transparent; box-shadow: none; }

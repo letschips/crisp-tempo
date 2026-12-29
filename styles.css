@@ -488,7 +488,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.15s ease;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .tempo-action-btn:hover {
@@ -576,7 +576,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   gap: 9px;
   cursor: pointer;
   color: var(--text-muted);
-  transition: all 0.12s ease;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s, transform 0.12s, box-shadow 0.12s;
   margin-bottom: 2px;
   font-size: 12.5px;
   font-weight: 400;
@@ -641,7 +641,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   border-color: var(--tempo-ui-accent) !important;
   box-shadow: 0 0 0 2px var(--tempo-ui-accent), 0 2px 8px rgba(0, 0, 0, 0.15) !important;
   transform: scale(1.03);
-  transition: all 0.12s ease;
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s, transform 0.12s, box-shadow 0.12s;
 }
 
 /* 2. Center Main Task Board Card */
@@ -1256,7 +1256,7 @@ body.is-translucent.theme-dark:not(.is-popout-window):not(.is-popout-modal) .tem
   padding: 5px 8px;
   margin: 0 -8px;
   width: calc(100% + 16px);
-  transition: all 0.15s ease;
+  transition: background-color 0.15s, border-color 0.15s, outline-color 0.15s;
 }
 
 .tempo-root input.tempo-inspector-title-input:hover {
@@ -2295,7 +2295,7 @@ small.tempo-property-label {
   justify-content: center !important;
   color: var(--text-muted) !important;
   opacity: 0.55 !important;
-  transition: all 0.15s ease !important;
+  transition: opacity 0.15s, color 0.15s, background-color 0.15s !important;
 }
 
 .tempo-sidebar-add-btn:hover {
@@ -2406,7 +2406,7 @@ small.tempo-property-label {
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  transition: all 0.15s ease;
+  transition: color 0.15s, background-color 0.15s;
 }
 
 .tempo-window-close-btn:hover {
@@ -3087,7 +3087,7 @@ small.tempo-property-label {
   font-weight: 500;
   border-radius: 6px;
   color: var(--text-muted);
-  transition: all 0.15s ease;
+  transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
 
 .tempo-segmented-btn.is-active {
@@ -7266,7 +7266,7 @@ body.theme-dark .tempo-root {
     .tempo-inspector-card { max-width: calc(100% - 360px - 16px); }
   }
   @container tempo-pane (width > 900px) {
-    .tempo-workbench:has(> .tempo-inspector-card) {
+    .tempo-root.has-selected-task .tempo-workbench {
       --tempo-fitted-sidebar: min(var(--tempo-sidebar-width, 220px), 100% - 360px - 32px - 280px);
     }
     .tempo-sidebar-card { width: var(--tempo-fitted-sidebar, var(--tempo-sidebar-width, 220px)); }

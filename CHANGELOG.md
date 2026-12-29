@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.87.1] - 2026-12-29
+
+### Fixed
+
+- 停在标签脉络时，切换标签页、打开和编辑不再卡顿：卡片标题改为一次量完并记住宽度，切走再回来不再重画。
+
 ## [0.87.0] - 2026-12-29
 
 ### Added

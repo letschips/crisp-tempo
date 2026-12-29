@@ -7087,7 +7087,8 @@ body.theme-dark .tempo-root {
 .tempo-ltl-card-dots { display: inline-flex; gap: 2px; flex-shrink: 0; }
 .tempo-ltl-card-dots > i { width: 6px; height: 6px; border-radius: 50%; }
 .tempo-ltl-card-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tempo-root button.tempo-ltl-card-btn.tempo-ltl-measure { position: absolute; top: 0; left: 0; max-width: none; visibility: hidden; pointer-events: none; }
+.tempo-ltl-measure { position: absolute; top: 0; left: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; contain: strict; }
+.tempo-root .tempo-ltl-measure button.tempo-ltl-card-btn { position: absolute; max-width: none; width: max-content; }
 .tempo-ltl-card-more { flex-shrink: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .tempo-ltl-cluster {
   position: absolute;

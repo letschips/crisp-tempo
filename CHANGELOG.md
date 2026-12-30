@@ -2,6 +2,10 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.88.4] - 2026-12-30
+
+- 优化使用体验。
+
 ## [0.88.3] - 2026-12-29
 
 ### Fixed

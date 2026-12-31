@@ -2,6 +2,15 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.89.1] - 2026-12-31
+
+### Fixed
+
+- 还没升级的设备上删除的任务，同步后不再重新出现。
+- 打开 Obsidian 时恢复每日备份会生效，并保留一份恢复前的副本。
+- 较晚的修改不再被较早的修改覆盖。
+- 合并多设备改动后，任务不再指向已删除的项目或周期。
+
 ## [0.89.0] - 2026-12-31
 
 ### Added

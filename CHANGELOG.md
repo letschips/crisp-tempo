@@ -2,6 +2,12 @@
 
 All notable changes to **Crisp Tempo** will be documented in this file.
 
+## [0.88.5] - 2026-12-31
+
+### Fixed
+
+- 手机上日历和各列表页顶部的按钮高度统一。
+
 ## [0.88.4] - 2026-12-30
 
 - 优化使用体验。

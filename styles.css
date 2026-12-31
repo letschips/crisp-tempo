@@ -7660,6 +7660,9 @@ body:not(.is-mobile) .tempo-root .tempo-review button:is(.tempo-review-copy-btn,
 .tempo-root .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn { height: 26px; }
 /* Narrow desktop panes need no touch target; as separate chips the 44px minimum towers over the header. */
 body:not(.is-mobile) .tempo-root .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn { min-width: 0; min-height: 0; }
+/* On touch, every button in a page header is 34px, as in Review. */
+.is-mobile .tempo-root .tempo-card-header button.tempo-card-header-btn,
+.is-mobile .tempo-root .tempo-calendar-header-actions .tempo-schedule-modes button.tempo-action-btn { height: 34px; min-height: 34px; }
 
 .tempo-root.tempo-root :is(
   button.tempo-card-header-btn.is-secondary,
